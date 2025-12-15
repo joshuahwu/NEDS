@@ -157,6 +157,7 @@ __pycache__/
 /wandb/
 /results/
 
+/script/slurm/
 *.out
 
 # PyCharm
