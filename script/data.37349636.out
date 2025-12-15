@@ -1,8 +1,0 @@
-/tmp
-INFO:root:EID: 754b74d5-7a06-4004-ae0c-72a10b6ed2e6 model mode: mm mask ratio: 0.1
-INFO:root:Available modality: ['ap', 'wheel-speed', 'whisker-motion-energy', 'choice', 'block']
-Global seed set to 42.
-Traceback (most recent call last):
-  File "/hpc/home/yw789/docs/NEDS/src/create_dataset.py", line 96, in <module>
-    train_dataset, val_dataset, test_dataset, meta_data = load_ibl_dataset(
-ValueError: not enough values to unpack (expected 4, got 3)
