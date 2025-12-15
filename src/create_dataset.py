@@ -94,8 +94,9 @@ modal_filter = {"input": input_mods, "output": output_mods}
 # LOAD DATA
 # ---------
 train_dataset, val_dataset, test_dataset, meta_data = load_ibl_dataset(
-    args.data_path,  
-    config.dirs.huggingface_org,
+    cache_dir=args.data_path,
+    aligned_data_dir=f"{args.data_path}/{eid}_aligned",  
+    # config.dirs.huggingface_org,
     num_sessions=args.num_sessions,
     eid = eid if args.num_sessions == 1 else None,
     use_re=True,

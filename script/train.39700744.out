@@ -1,0 +1,177 @@
++ source /hpc/group/tdunn/yw789/miniconda3/etc/profile.d/conda.sh
+++ export CONDA_EXE=/hpc/group/tdunn/yw789/miniconda3/bin/conda
+++ CONDA_EXE=/hpc/group/tdunn/yw789/miniconda3/bin/conda
+++ export _CONDA_EXE=/hpc/group/tdunn/yw789/miniconda3/bin/conda
+++ _CONDA_EXE=/hpc/group/tdunn/yw789/miniconda3/bin/conda
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ export CONDA_PYTHON_EXE=/hpc/group/tdunn/yw789/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/hpc/group/tdunn/yw789/miniconda3/bin/python
+++ export _CONDA_ROOT=/hpc/group/tdunn/yw789/miniconda3
+++ _CONDA_ROOT=/hpc/group/tdunn/yw789/miniconda3
+++ '[' -z x ']'
++ echo /tmp
+/tmp
++ conda activate neds
++ local cmd=activate
++ case "$cmd" in
++ __conda_activate activate neds
++ '[' -n '' ']'
++ local ask_conda
+++ PS1=
+++ __conda_exe shell.posix activate neds
+++ '[' -n '' ']'
+++ /hpc/group/tdunn/yw789/miniconda3/bin/conda shell.posix activate neds
++ ask_conda='export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+PS1='\''(neds) '\''
+export PATH='\''/hpc/group/tdunn/yw789/miniconda3/envs/neds/bin:/hpc/group/tdunn/yw789/miniconda3/bin:/hpc/home/yw789/.vscode-server/cli/servers/Stable-7d842fb85a0275a4a8e4d7e040d2625abbf7f084/server/bin/remote-cli:/hpc/group/tdunn/yw789/miniconda3/bin:/hpc/group/tdunn/yw789/miniconda3/bin:/hpc/group/tdunn/yw789/miniconda3/bin:/hpc/group/tdunn/yw789/miniconda3/condabin:/hpc/home/yw789/.local/bin:/hpc/home/yw789/bin:/usr/share/Modules/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/puppetlabs/bin:/opt/slurm/bin:/hpc/home/yw789/.vscode-server/data/User/globalStorage/github.copilot-chat/debugCommand'\''
+export CONDA_PREFIX='\''/hpc/group/tdunn/yw789/miniconda3/envs/neds'\''
+export CONDA_SHLVL='\''2'\''
+export CONDA_DEFAULT_ENV='\''neds'\''
+export CONDA_PROMPT_MODIFIER='\''(neds) '\''
+export CONDA_PREFIX_1='\''/hpc/group/tdunn/yw789/miniconda3'\''
+export CONDA_EXE='\''/hpc/group/tdunn/yw789/miniconda3/bin/conda'\''
+export _CONDA_EXE='\''/hpc/group/tdunn/yw789/miniconda3/bin/conda'\''
+export CONDA_PYTHON_EXE='\''/hpc/group/tdunn/yw789/miniconda3/bin/python'\''
+export _CONDA_ROOT='\''/hpc/group/tdunn/yw789/miniconda3'\'''
++ eval 'export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+PS1='\''(neds) '\''
+export PATH='\''/hpc/group/tdunn/yw789/miniconda3/envs/neds/bin:/hpc/group/tdunn/yw789/miniconda3/bin:/hpc/home/yw789/.vscode-server/cli/servers/Stable-7d842fb85a0275a4a8e4d7e040d2625abbf7f084/server/bin/remote-cli:/hpc/group/tdunn/yw789/miniconda3/bin:/hpc/group/tdunn/yw789/miniconda3/bin:/hpc/group/tdunn/yw789/miniconda3/bin:/hpc/group/tdunn/yw789/miniconda3/condabin:/hpc/home/yw789/.local/bin:/hpc/home/yw789/bin:/usr/share/Modules/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/puppetlabs/bin:/opt/slurm/bin:/hpc/home/yw789/.vscode-server/data/User/globalStorage/github.copilot-chat/debugCommand'\''
+export CONDA_PREFIX='\''/hpc/group/tdunn/yw789/miniconda3/envs/neds'\''
+export CONDA_SHLVL='\''2'\''
+export CONDA_DEFAULT_ENV='\''neds'\''
+export CONDA_PROMPT_MODIFIER='\''(neds) '\''
+export CONDA_PREFIX_1='\''/hpc/group/tdunn/yw789/miniconda3'\''
+export CONDA_EXE='\''/hpc/group/tdunn/yw789/miniconda3/bin/conda'\''
+export _CONDA_EXE='\''/hpc/group/tdunn/yw789/miniconda3/bin/conda'\''
+export CONDA_PYTHON_EXE='\''/hpc/group/tdunn/yw789/miniconda3/bin/python'\''
+export _CONDA_ROOT='\''/hpc/group/tdunn/yw789/miniconda3'\'''
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ PS1='(neds) '
+++ export PATH=/hpc/group/tdunn/yw789/miniconda3/envs/neds/bin:/hpc/group/tdunn/yw789/miniconda3/bin:/hpc/home/yw789/.vscode-server/cli/servers/Stable-7d842fb85a0275a4a8e4d7e040d2625abbf7f084/server/bin/remote-cli:/hpc/group/tdunn/yw789/miniconda3/bin:/hpc/group/tdunn/yw789/miniconda3/bin:/hpc/group/tdunn/yw789/miniconda3/bin:/hpc/group/tdunn/yw789/miniconda3/condabin:/hpc/home/yw789/.local/bin:/hpc/home/yw789/bin:/usr/share/Modules/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/puppetlabs/bin:/opt/slurm/bin:/hpc/home/yw789/.vscode-server/data/User/globalStorage/github.copilot-chat/debugCommand
+++ PATH=/hpc/group/tdunn/yw789/miniconda3/envs/neds/bin:/hpc/group/tdunn/yw789/miniconda3/bin:/hpc/home/yw789/.vscode-server/cli/servers/Stable-7d842fb85a0275a4a8e4d7e040d2625abbf7f084/server/bin/remote-cli:/hpc/group/tdunn/yw789/miniconda3/bin:/hpc/group/tdunn/yw789/miniconda3/bin:/hpc/group/tdunn/yw789/miniconda3/bin:/hpc/group/tdunn/yw789/miniconda3/condabin:/hpc/home/yw789/.local/bin:/hpc/home/yw789/bin:/usr/share/Modules/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/puppetlabs/bin:/opt/slurm/bin:/hpc/home/yw789/.vscode-server/data/User/globalStorage/github.copilot-chat/debugCommand
+++ export CONDA_PREFIX=/hpc/group/tdunn/yw789/miniconda3/envs/neds
+++ CONDA_PREFIX=/hpc/group/tdunn/yw789/miniconda3/envs/neds
+++ export CONDA_SHLVL=2
+++ CONDA_SHLVL=2
+++ export CONDA_DEFAULT_ENV=neds
+++ CONDA_DEFAULT_ENV=neds
+++ export 'CONDA_PROMPT_MODIFIER=(neds) '
+++ CONDA_PROMPT_MODIFIER='(neds) '
+++ export CONDA_PREFIX_1=/hpc/group/tdunn/yw789/miniconda3
+++ CONDA_PREFIX_1=/hpc/group/tdunn/yw789/miniconda3
+++ export CONDA_EXE=/hpc/group/tdunn/yw789/miniconda3/bin/conda
+++ CONDA_EXE=/hpc/group/tdunn/yw789/miniconda3/bin/conda
+++ export _CONDA_EXE=/hpc/group/tdunn/yw789/miniconda3/bin/conda
+++ _CONDA_EXE=/hpc/group/tdunn/yw789/miniconda3/bin/conda
+++ export CONDA_PYTHON_EXE=/hpc/group/tdunn/yw789/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/hpc/group/tdunn/yw789/miniconda3/bin/python
+++ export _CONDA_ROOT=/hpc/group/tdunn/yw789/miniconda3
+++ _CONDA_ROOT=/hpc/group/tdunn/yw789/miniconda3
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ cd ..
++ num_sessions=1
++ eid=754b74d5-7a06-4004-ae0c-72a10b6ed2e6
++ train_mode=train
++ model_mode=mm
++ dummy_size=0
++ mask_ratio=0.1
++ search=False
++ task_var=random
+++ whoami
++ user_name=yw789
+++ pwd
++ config_dir=/hpc/group/tdunn/yw789/NEDS/src/configs
++ data_path=/hpc/group/tdunn/yw789/datasets/
++ '[' False = True ']'
++ echo 'Not doing hyperparameter search'
+Not doing hyperparameter search
++ search=
++ base_path=./
++ '[' train = finetune ']'
++ python_file=src/train.py
++ '[' '' = --search ']'
++ '[' mm = mm ']'
++ echo 'Training multimodal model:'
+Training multimodal model:
++ python src/train.py --eid 754b74d5-7a06-4004-ae0c-72a10b6ed2e6 --base_path ./ --mask_ratio 0.1 --mixed_training --num_sessions 1 --dummy_size 0 --model_mode mm --enc_task_var random --num_tune_sample 30 --config_dir /hpc/group/tdunn/yw789/NEDS/src/configs --data_path /hpc/group/tdunn/yw789/datasets/
+Traceback (most recent call last):
+  File "/hpc/group/tdunn/yw789/NEDS/src/train.py", line 2, in <module>
+    import wandb
+ModuleNotFoundError: No module named 'wandb'
++ conda deactivate
++ local cmd=deactivate
++ case "$cmd" in
++ __conda_activate deactivate
++ '[' -n '' ']'
++ local ask_conda
+++ PS1='(neds) '
+++ __conda_exe shell.posix deactivate
+++ '[' -n '' ']'
+++ /hpc/group/tdunn/yw789/miniconda3/bin/conda shell.posix deactivate
++ ask_conda='export PATH='\''/hpc/group/tdunn/yw789/miniconda3/bin:/hpc/group/tdunn/yw789/miniconda3/bin:/hpc/home/yw789/.vscode-server/cli/servers/Stable-7d842fb85a0275a4a8e4d7e040d2625abbf7f084/server/bin/remote-cli:/hpc/group/tdunn/yw789/miniconda3/bin:/hpc/group/tdunn/yw789/miniconda3/bin:/hpc/group/tdunn/yw789/miniconda3/bin:/hpc/group/tdunn/yw789/miniconda3/condabin:/hpc/home/yw789/.local/bin:/hpc/home/yw789/bin:/usr/share/Modules/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/puppetlabs/bin:/opt/slurm/bin:/hpc/home/yw789/.vscode-server/data/User/globalStorage/github.copilot-chat/debugCommand'\''
+export CONDA_PREFIX_1='\'''\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+PS1='\''(base) '\''
+export CONDA_PREFIX='\''/hpc/group/tdunn/yw789/miniconda3'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_DEFAULT_ENV='\''base'\''
+export CONDA_PROMPT_MODIFIER='\''(base) '\''
+export CONDA_EXE='\''/hpc/group/tdunn/yw789/miniconda3/bin/conda'\''
+export _CONDA_EXE='\''/hpc/group/tdunn/yw789/miniconda3/bin/conda'\''
+export CONDA_PYTHON_EXE='\''/hpc/group/tdunn/yw789/miniconda3/bin/python'\''
+export _CONDA_ROOT='\''/hpc/group/tdunn/yw789/miniconda3'\'''
++ eval 'export PATH='\''/hpc/group/tdunn/yw789/miniconda3/bin:/hpc/group/tdunn/yw789/miniconda3/bin:/hpc/home/yw789/.vscode-server/cli/servers/Stable-7d842fb85a0275a4a8e4d7e040d2625abbf7f084/server/bin/remote-cli:/hpc/group/tdunn/yw789/miniconda3/bin:/hpc/group/tdunn/yw789/miniconda3/bin:/hpc/group/tdunn/yw789/miniconda3/bin:/hpc/group/tdunn/yw789/miniconda3/condabin:/hpc/home/yw789/.local/bin:/hpc/home/yw789/bin:/usr/share/Modules/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/puppetlabs/bin:/opt/slurm/bin:/hpc/home/yw789/.vscode-server/data/User/globalStorage/github.copilot-chat/debugCommand'\''
+export CONDA_PREFIX_1='\'''\''
+export _CE_M='\'''\''
+export _CE_CONDA='\'''\''
+PS1='\''(base) '\''
+export CONDA_PREFIX='\''/hpc/group/tdunn/yw789/miniconda3'\''
+export CONDA_SHLVL='\''1'\''
+export CONDA_DEFAULT_ENV='\''base'\''
+export CONDA_PROMPT_MODIFIER='\''(base) '\''
+export CONDA_EXE='\''/hpc/group/tdunn/yw789/miniconda3/bin/conda'\''
+export _CONDA_EXE='\''/hpc/group/tdunn/yw789/miniconda3/bin/conda'\''
+export CONDA_PYTHON_EXE='\''/hpc/group/tdunn/yw789/miniconda3/bin/python'\''
+export _CONDA_ROOT='\''/hpc/group/tdunn/yw789/miniconda3'\'''
+++ export PATH=/hpc/group/tdunn/yw789/miniconda3/bin:/hpc/group/tdunn/yw789/miniconda3/bin:/hpc/home/yw789/.vscode-server/cli/servers/Stable-7d842fb85a0275a4a8e4d7e040d2625abbf7f084/server/bin/remote-cli:/hpc/group/tdunn/yw789/miniconda3/bin:/hpc/group/tdunn/yw789/miniconda3/bin:/hpc/group/tdunn/yw789/miniconda3/bin:/hpc/group/tdunn/yw789/miniconda3/condabin:/hpc/home/yw789/.local/bin:/hpc/home/yw789/bin:/usr/share/Modules/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/puppetlabs/bin:/opt/slurm/bin:/hpc/home/yw789/.vscode-server/data/User/globalStorage/github.copilot-chat/debugCommand
+++ PATH=/hpc/group/tdunn/yw789/miniconda3/bin:/hpc/group/tdunn/yw789/miniconda3/bin:/hpc/home/yw789/.vscode-server/cli/servers/Stable-7d842fb85a0275a4a8e4d7e040d2625abbf7f084/server/bin/remote-cli:/hpc/group/tdunn/yw789/miniconda3/bin:/hpc/group/tdunn/yw789/miniconda3/bin:/hpc/group/tdunn/yw789/miniconda3/bin:/hpc/group/tdunn/yw789/miniconda3/condabin:/hpc/home/yw789/.local/bin:/hpc/home/yw789/bin:/usr/share/Modules/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/puppetlabs/bin:/opt/slurm/bin:/hpc/home/yw789/.vscode-server/data/User/globalStorage/github.copilot-chat/debugCommand
+++ export CONDA_PREFIX_1=
+++ CONDA_PREFIX_1=
+++ export _CE_M=
+++ _CE_M=
+++ export _CE_CONDA=
+++ _CE_CONDA=
+++ PS1='(base) '
+++ export CONDA_PREFIX=/hpc/group/tdunn/yw789/miniconda3
+++ CONDA_PREFIX=/hpc/group/tdunn/yw789/miniconda3
+++ export CONDA_SHLVL=1
+++ CONDA_SHLVL=1
+++ export CONDA_DEFAULT_ENV=base
+++ CONDA_DEFAULT_ENV=base
+++ export 'CONDA_PROMPT_MODIFIER=(base) '
+++ CONDA_PROMPT_MODIFIER='(base) '
+++ export CONDA_EXE=/hpc/group/tdunn/yw789/miniconda3/bin/conda
+++ CONDA_EXE=/hpc/group/tdunn/yw789/miniconda3/bin/conda
+++ export _CONDA_EXE=/hpc/group/tdunn/yw789/miniconda3/bin/conda
+++ _CONDA_EXE=/hpc/group/tdunn/yw789/miniconda3/bin/conda
+++ export CONDA_PYTHON_EXE=/hpc/group/tdunn/yw789/miniconda3/bin/python
+++ CONDA_PYTHON_EXE=/hpc/group/tdunn/yw789/miniconda3/bin/python
+++ export _CONDA_ROOT=/hpc/group/tdunn/yw789/miniconda3
+++ _CONDA_ROOT=/hpc/group/tdunn/yw789/miniconda3
++ __conda_hashr
++ '[' -n '' ']'
++ '[' -n '' ']'
++ hash -r
++ cd script

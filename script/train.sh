@@ -1,6 +1,6 @@
 #!/bin/bash
-#SBATCH --account=bcxj-delta-gpu
-#SBATCH --partition=gpuA40x4,gpuA100x4,gpuA40x4-preempt,gpuA100x4-preempt
+#SBATCH -A tdunn
+#SBATCH --partition=tdunn
 #SBATCH --job-name="train"
 #SBATCH --output="train.%j.out"
 #SBATCH --nodes=1
@@ -14,6 +14,8 @@
 set -x
 
 . ~/.bashrc
+source /hpc/group/tdunn/yw789/miniconda3/etc/profile.d/conda.sh
+
 
 echo $TMPDIR
 
@@ -32,12 +34,12 @@ task_var=${8}
 
 user_name=$(whoami)
 config_dir=$(pwd)/src/configs
-data_path="/projects/bcxj/$user_name/datasets/"
+data_path="/hpc/group/tdunn/$user_name/datasets/"
 
 if [ "$search" = "True" ]; then
     echo "Doing hyperparameter search"
     search="--search"
-    base_path="/projects/beez/$user_name/tune/session_$num_sessions/"
+    base_path="/hpc/group/tdunn/$user_name/NEDS/tune/session_$num_sessions/"
 else
     echo "Not doing hyperparameter search"
     search=""

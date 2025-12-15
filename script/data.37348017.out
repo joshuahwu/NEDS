@@ -1,0 +1,12 @@
+/tmp
+INFO:root:EID: 754b74d5-7a06-4004-ae0c-72a10b6ed2e6 model mode: mm mask ratio: 0.1
+INFO:root:Available modality: ['ap', 'wheel-speed', 'whisker-motion-energy', 'choice', 'block']
+Global seed set to 42.
+Traceback (most recent call last):
+  File "/hpc/home/yw789/docs/NEDS/src/create_dataset.py", line 96, in <module>
+    train_dataset, val_dataset, test_dataset, meta_data = load_ibl_dataset(
+  File "/hpc/home/yw789/docs/NEDS/src/utils/dataset_utils.py", line 204, in load_ibl_dataset
+    dataset = load_from_disk(aligned_data_dir)
+  File "/hpc/home/yw789/.conda/envs/neds/lib/python3.10/site-packages/datasets/load.py", line 2655, in load_from_disk
+    raise FileNotFoundError(f"Directory {dataset_path} not found")
+FileNotFoundError: Directory /hpc/group/tdunn/yw789/datasets/datasets//754b74d5-7a06-4004-ae0c-72a10b6ed2e6_aligned not found

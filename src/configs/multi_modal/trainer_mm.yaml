@@ -6,11 +6,17 @@ log_to_wandb: true
 
 verbosity: 0
 
+# wandb:
+#   use: true
+#   entity: null
+#   project: NEDS
+#   run_name: null
+
 wandb:
   use: true
-  entity: null
-  project: NEDS
-  run_name: null
+  project: ibl-multimodal
+  entity: yuxuanwen
+
 
 dirs:
   checkpoint_dir: checkpoints

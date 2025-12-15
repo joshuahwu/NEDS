@@ -29,6 +29,7 @@ from multi_modal.encoder_embeddings import EncoderEmbedding
 
 def main(tune_config=None):
 
+
     neural_acronyms = {
         "ap": "spike"
     }
@@ -145,8 +146,8 @@ def main(tune_config=None):
     # LOAD DATA
     # ---------
     train_dataset, val_dataset, test_dataset, meta_data = load_ibl_dataset(
-        args.data_path, 
-        config.dirs.huggingface_org,
+        cache_dir=args.data_path,
+        aligned_data_dir=f"{args.data_path}/{eid}_aligned",  
         num_sessions=args.num_sessions,
         eid = eid if args.num_sessions == 1 else None,
         use_re=True,

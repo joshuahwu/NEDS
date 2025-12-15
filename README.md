@@ -22,6 +22,9 @@ Download and prepare the IBL dataset. Update `base_path` and `data_path` in the 
 
 ```bash
 sbatch prepare_data.sh 1 EID    # Download data for a session using the provided EID
+cd script
+sbatch ./prepare_data.sh 1 754b74d5-7a06-4004-ae0c-72a10b6ed2e6
+sbatch ./prepare_data.sh 1 781b35fd-e1f0-4d14-b2bb-95b7263082bb
 
 sbatch prepare_data.sh 84       # Download 84 sessions from the IBL repeated-site dataset
 ```
@@ -29,7 +32,8 @@ sbatch prepare_data.sh 84       # Download 84 sessions from the IBL repeated-sit
 To accelerate data loading during training, we pre-save the partitioned train/val/test data and load it when needed:
 
 ```bash
-sbatch create_dataset.sh 1 EID    # Save the train/val/test data for a session using the provided EID
+sbatch create_dataset.sh 1 754b74d5-7a06-4004-ae0c-72a10b6ed2e6    # Save the train/val/test data for a session using the provided EID
+sbatch create_dataset.sh 1 781b35fd-e1f0-4d14-b2bb-95b7263082bb
 
 source run_create_dataset.sh      # Save the train/val/test data for each of the 10 test sessions individually
 
@@ -42,6 +46,7 @@ Train NEDS from scratch on a single session using a single GPU. Update `base_pat
 
 ```bash
 sbatch train.sh 1 EID train mm 0 0.1 False random        # Train multi-modal model
+sbatch train.sh 1 754b74d5-7a06-4004-ae0c-72a10b6ed2e6 train mm 0 0.1 False random 
 
 sbatch train.sh 1 EID train encoding 0 0.1 False random  # Train encoding model
 

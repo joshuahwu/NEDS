@@ -23,4 +23,5 @@ utils/config_utils.py
 utils/dataset_utils.py
 utils/eval_utils.py
 utils/ibl_data_utils.py
+utils/preprocess_lfp.py
 utils/utils.py

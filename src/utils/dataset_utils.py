@@ -175,6 +175,7 @@ def get_data_from_h5(mode, filepath, config):
 
 # This function will fetch all dataset repositories for a given user or organization
 def get_user_datasets(user_or_org_name):
+    
     all_datasets = list_datasets()
     user_datasets = [d for d in all_datasets if d.startswith(f"{user_or_org_name}/")]
     return user_datasets
@@ -199,12 +200,35 @@ def load_ibl_dataset(
     if aligned_data_dir:
         dataset = load_from_disk(aligned_data_dir)
         # if dataset does not have a 'train' key, it is a single session dataset
+
+        try:
+            binned_spikes = dataset["train"]["spikes_sparse_data"][0]
+            binned_indices = dataset["train"]["spikes_sparse_indices"][0]
+            binned_indptr = dataset["train"]["spikes_sparse_indptr"][0]
+            binned_shape = dataset["train"]["spikes_sparse_shape"][0]
+
+            binned_spikes_data = get_binned_spikes_from_sparse(
+                [binned_spikes], [binned_indices], [binned_indptr], [binned_shape]
+            )
+            num_neurons = binned_spikes_data.shape[2]
+        except Exception as e:
+            print("Warning: could not extract neuron info:", e)
+            num_neurons = None
+
+        meta_data = {
+            "num_neurons": [num_neurons] if num_neurons else [],
+            "num_sessions": 1,
+            "eids": {eid} if eid else set(),
+            "eid_list": {eid: num_neurons} if (eid and num_neurons) else {},
+        }
+
+
         if "train" not in dataset:
             _dataset = dataset.train_test_split(test_size=0.2, seed=seed)
             _dataset_train, _dataset_test = _dataset["train"], _dataset["test"]
             dataset = _dataset_train.train_test_split(test_size=0.1, seed=seed)
             return dataset["train"], dataset["test"], _dataset_test
-        return dataset["train"], dataset["val"], dataset["test"]
+        return dataset["train"], dataset["val"], dataset["test"], meta_data
     
     user_datasets = get_user_datasets(user_or_org_name)
     print("Total session-wise datasets found: ", len(user_datasets))

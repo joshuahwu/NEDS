@@ -1,0 +1,13 @@
+/tmp
+INFO:root:EID: 754b74d5-7a06-4004-ae0c-72a10b6ed2e6 model mode: mm mask ratio: 0.1
+INFO:root:Available modality: ['ap', 'wheel-speed', 'whisker-motion-energy', 'choice', 'block']
+Global seed set to 42.
+Total session-wise datasets found:  0
+Traceback (most recent call last):
+  File "/hpc/home/yw789/docs/NEDS/src/create_dataset.py", line 96, in <module>
+    train_dataset, val_dataset, test_dataset, meta_data = load_ibl_dataset(
+  File "/hpc/home/yw789/docs/NEDS/src/utils/dataset_utils.py", line 219, in load_ibl_dataset
+    eid_dir = os.path.join(user_or_org_name, eid+"_aligned")
+  File "/hpc/home/yw789/.conda/envs/neds/lib/python3.10/posixpath.py", line 76, in join
+    a = os.fspath(a)
+TypeError: expected str, bytes or os.PathLike object, not NoneType
