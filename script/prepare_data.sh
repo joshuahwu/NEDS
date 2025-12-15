@@ -1,12 +1,12 @@
-#!/usr/bin/bash
-#SBATCH --job-name=prepneds
-#SBATCH -p gen
-#SBATCH --cpus-per-task=10
-#SBATCH --ntasks=1
-#SBATCH -N 1
-#SBATCH --mem=100G
-#SBATCH --time=6-23:59
-#SBATCH --output=./slurm/prepneds.out
+#!/bin/bash
+#SBATCH -A bcxj-delta-cpu 
+#SBATCH --job-name="data"
+#SBATCH --output="data.%j.out"
+#SBATCH --partition=cpu
+#SBATCH -c 1
+#SBATCH --mem 100000
+#SBATCH -t 0-01
+#SBATCH --export=ALL
 
 . ~/.bashrc
 
@@ -14,13 +14,13 @@ echo $TMPDIR
 
 cd ..
 
-source ~/venv/neds/bin/activate
+conda activate neds
 
 num_sessions=${1:-1}  # Default to 1 if not provided
 eid=${2:-"None"}      # Default to "None" if not provided
 
-# user_name=$(whoami)
-base_path=/mnt/home/jwu10/working/ceph/data/ibl/datasets/
+user_name=$(whoami)
+base_path=/projects/bcxj/$user_name/datasets
 
 if ! [[ "$num_sessions" =~ ^[0-9]+$ ]]; then
     echo "Error: num_sessions must be an integer"
@@ -42,6 +42,6 @@ python src/prepare_data.py --n_sessions $num_sessions \
                            --eid $eid \
                            --base_path $base_path
 
-# conda deactivate
+conda deactivate
 
 cd script
