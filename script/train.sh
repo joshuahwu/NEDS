@@ -1,15 +1,14 @@
-#!/bin/bash
-#SBATCH -A tdunn
-#SBATCH --partition=tdunn
-#SBATCH --job-name="train"
-#SBATCH --output="train.%j.out"
-#SBATCH --nodes=1
-#SBATCH --ntasks=1
+#!/usr/bin/bash
+#SBATCH --job-name=nedstr
+#SBATCH -p gpu
 #SBATCH --gpus-per-task=1
-#SBATCH --cpus-per-task=1
-#SBATCH --mem 100000
-#SBATCH -t 0-06
-#SBATCH --export=ALL
+#SBATCH --cpus-per-task=10
+#SBATCH --ntasks=1
+#SBATCH -N 1
+#SBATCH --mem=150G
+#SBATCH --constraint=a100-40gb # if you want a particular type of GPU
+#SBATCH --time=6-23:59
+#SBATCH --output=./slurm/train.out
 
 set -x
 
@@ -19,7 +18,7 @@ source /hpc/group/tdunn/yw789/miniconda3/etc/profile.d/conda.sh
 
 echo $TMPDIR
 
-conda activate neds
+source ~/venv/neds/bin/activate
 
 cd ..
 
@@ -32,14 +31,14 @@ mask_ratio=${6}
 search=${7}
 task_var=${8}
 
-user_name=$(whoami)
+# user_name=$(whoami)
 config_dir=$(pwd)/src/configs
-data_path="/hpc/group/tdunn/$user_name/datasets/"
+data_path="/mnt/home/jwu10/working/ceph/data/ibl/datasets"
 
 if [ "$search" = "True" ]; then
     echo "Doing hyperparameter search"
     search="--search"
-    base_path="/hpc/group/tdunn/$user_name/NEDS/tune/session_$num_sessions/"
+    base_path="/mnt/home/jwu10/working/ceph/results/bbop/neds/tune/session_$num_sessions/"
 else
     echo "Not doing hyperparameter search"
     search=""
@@ -129,7 +128,5 @@ then
 else
     echo "model_mode: $model_mode not supported"
 fi
-
-conda deactivate
 
 cd script

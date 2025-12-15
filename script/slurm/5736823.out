@@ -1,0 +1,448 @@
++ . /mnt/home/jwu10/.bashrc
+++ . /etc/bashrc
++++ '[' -z '' ']'
++++ BASHRCSOURCED=Y
++++ '[' '' ']'
++++ shopt -q login_shell
++++ '[' 2280 -gt 199 ']'
+++++ /usr/bin/id -gn
+++++ /usr/bin/id -un
++++ '[' jwu10 = jwu10 ']'
++++ umask 002
++++ SHELL=/bin/bash
++++ for i in /etc/profile.d/*.sh
++++ '[' -r /etc/profile.d/bash_completion.sh ']'
++++ '[' '' ']'
++++ . /etc/profile.d/bash_completion.sh
+++++ '[' -n '4.4.20(1)-release' -a -n '' -a -z '' ']'
++++ for i in /etc/profile.d/*.sh
++++ '[' -r /etc/profile.d/cache-shm.sh ']'
++++ '[' '' ']'
++++ . /etc/profile.d/cache-shm.sh
+++++ [[ /mnt/home/jwu10 = /mnt/home/jwu10 ]]
+++++ [[ -d /home/jwu10 ]]
+++++ XDG_CACHE_HOME=/dev/shm/.cache-jwu10
+++++ export XDG_CACHE_HOME
+++++ export CCACHE_DIR=/dev/shm/.cache-jwu10/ccache
+++++ CCACHE_DIR=/dev/shm/.cache-jwu10/ccache
+++++ export XDG_DATA_DIRS=/usr/share
+++++ XDG_DATA_DIRS=/usr/share
++++ for i in /etc/profile.d/*.sh
++++ '[' -r /etc/profile.d/colorgrep.sh ']'
++++ '[' '' ']'
++++ . /etc/profile.d/colorgrep.sh
+++++ /usr/libexec/grepconf.sh -c
+++++ alias 'grep=grep --color=auto'
+++++ alias 'egrep=egrep --color=auto'
+++++ alias 'fgrep=fgrep --color=auto'
++++ for i in /etc/profile.d/*.sh
++++ '[' -r /etc/profile.d/colorls.sh ']'
++++ '[' '' ']'
++++ . /etc/profile.d/colorls.sh
+++++ '[' '!' -t 0 ']'
+++++ return
++++ for i in /etc/profile.d/*.sh
++++ '[' -r /etc/profile.d/colorsysstat.sh ']'
++++ '[' '' ']'
++++ . /etc/profile.d/colorsysstat.sh
+++++ export S_COLORS=auto
+++++ S_COLORS=auto
++++ for i in /etc/profile.d/*.sh
++++ '[' -r /etc/profile.d/colorxzgrep.sh ']'
++++ '[' '' ']'
++++ . /etc/profile.d/colorxzgrep.sh
+++++ /usr/libexec/grepconf.sh -c
+++++ alias 'xzgrep=xzgrep --color=auto'
+++++ alias 'xzegrep=xzegrep --color=auto'
+++++ alias 'xzfgrep=xzfgrep --color=auto'
++++ for i in /etc/profile.d/*.sh
++++ '[' -r /etc/profile.d/colorzgrep.sh ']'
++++ '[' '' ']'
++++ . /etc/profile.d/colorzgrep.sh
+++++ '[' -f /usr/libexec/grepconf.sh ']'
+++++ /usr/libexec/grepconf.sh -c
+++++ alias 'zgrep=zgrep --color=auto'
+++++ alias 'zfgrep=zfgrep --color=auto'
+++++ alias 'zegrep=zegrep --color=auto'
++++ for i in /etc/profile.d/*.sh
++++ '[' -r /etc/profile.d/cvs.sh ']'
++++ '[' '' ']'
++++ . /etc/profile.d/cvs.sh
+++++ export CVS_RSH=ssh
+++++ CVS_RSH=ssh
++++ for i in /etc/profile.d/*.sh
++++ '[' -r /etc/profile.d/debuginfod.sh ']'
++++ '[' '' ']'
++++ . /etc/profile.d/debuginfod.sh
+++++ '[' -z 'https://debuginfod.centos.org/ ' ']'
++++ for i in /etc/profile.d/*.sh
++++ '[' -r /etc/profile.d/fido-check.sh ']'
++++ '[' '' ']'
++++ . /etc/profile.d/fido-check.sh
+++++ [[ ! -t 1 ]]
+++++ :
++++ for i in /etc/profile.d/*.sh
++++ '[' -r /etc/profile.d/fmguivars.sh ']'
++++ '[' '' ']'
++++ . /etc/profile.d/fmguivars.sh
++++ for i in /etc/profile.d/*.sh
++++ '[' -r /etc/profile.d/gawk.sh ']'
++++ '[' '' ']'
++++ . /etc/profile.d/gawk.sh
++++ for i in /etc/profile.d/*.sh
++++ '[' -r /etc/profile.d/kde.sh ']'
++++ '[' '' ']'
++++ . /etc/profile.d/kde.sh
+++++ '[' -z /usr ']'
+++++ '[' -z '' ']'
+++++ grep -qs '^PRELINKING=yes' /etc/sysconfig/prelink
++++ for i in /etc/profile.d/*.sh
++++ '[' -r /etc/profile.d/lang.sh ']'
++++ '[' '' ']'
++++ . /etc/profile.d/lang.sh
+++++ '[' -n en_US.UTF-8 ']'
+++++ LANG_backup=en_US.UTF-8
+++++ for config in /etc/locale.conf "${HOME}/.i18n"
+++++ '[' -f /etc/locale.conf ']'
++++++ /usr/bin/sed -r -e 's/^[[:blank:]]*([[:upper:]_]+)=([[:print:][:digit:]\._-]+|"[[:print:][:digit:]\._-]+")/export \1=\2/;t;d' /etc/locale.conf
+++++ eval export 'LANG="en_US.UTF-8"'
++++++ export LANG=en_US.UTF-8
++++++ LANG=en_US.UTF-8
+++++ for config in /etc/locale.conf "${HOME}/.i18n"
+++++ '[' -f /mnt/home/jwu10/.i18n ']'
+++++ '[' -n en_US.UTF-8 ']'
+++++ LANG=en_US.UTF-8
+++++ unset LANG_backup config
+++++ '[' -n '' ']'
+++++ '[' -n en_US.UTF-8 ']'
+++++ '[' xterm-256color = linux ']'
++++ for i in /etc/profile.d/*.sh
++++ '[' -r /etc/profile.d/less.sh ']'
++++ '[' '' ']'
++++ . /etc/profile.d/less.sh
+++++ '[' -z '||/usr/bin/lesspipe.sh %s' ']'
++++ for i in /etc/profile.d/*.sh
++++ '[' -r /etc/profile.d/man.sh ']'
++++ '[' '' ']'
++++ . /etc/profile.d/man.sh
++++++ manpath
+++++ export MANPATH=/mnt/sw/nix/store/zlzq2k4r6gvpfrlzhaif4pfp63fsar8s-fftw-3.3.10/share/man:/mnt/sw/nix/store/7kfpfhj104s5hynnhr5jzsrm25p4vwla-python-3.11.11-view/share/man:/mnt/sw/nix/store/a5q3a7q7pvq33vkv14zndn7z1lgbib76-lmod-8.7.43/lmod/lmod/share/man:/mnt/sw/nix/state/profiles/x86_64/rocky8/jupyter-2.4/share/man:/usr/local/share/man:/usr/share/man:/cm/local/apps/environment-modules/current/share/man:/opt/dell/srvadmin/share/man::/mnt/sw/nix/store/zlzq2k4r6gvpfrlzhaif4pfp63fsar8s-fftw-3.3.10/share/man:/mnt/sw/nix/store/7kfpfhj104s5hynnhr5jzsrm25p4vwla-python-3.11.11-view/share/man:/mnt/sw/nix/state/profiles/x86_64/rocky8/jupyter-2.4/share/man:/usr/local/share/man:/usr/share/man:/opt/dell/srvadmin/share/man:/cm/local/apps/environment-modules/current/share/man
+++++ MANPATH=/mnt/sw/nix/store/zlzq2k4r6gvpfrlzhaif4pfp63fsar8s-fftw-3.3.10/share/man:/mnt/sw/nix/store/7kfpfhj104s5hynnhr5jzsrm25p4vwla-python-3.11.11-view/share/man:/mnt/sw/nix/store/a5q3a7q7pvq33vkv14zndn7z1lgbib76-lmod-8.7.43/lmod/lmod/share/man:/mnt/sw/nix/state/profiles/x86_64/rocky8/jupyter-2.4/share/man:/usr/local/share/man:/usr/share/man:/cm/local/apps/environment-modules/current/share/man:/opt/dell/srvadmin/share/man::/mnt/sw/nix/store/zlzq2k4r6gvpfrlzhaif4pfp63fsar8s-fftw-3.3.10/share/man:/mnt/sw/nix/store/7kfpfhj104s5hynnhr5jzsrm25p4vwla-python-3.11.11-view/share/man:/mnt/sw/nix/state/profiles/x86_64/rocky8/jupyter-2.4/share/man:/usr/local/share/man:/usr/share/man:/opt/dell/srvadmin/share/man:/cm/local/apps/environment-modules/current/share/man
++++ for i in /etc/profile.d/*.sh
++++ '[' -r /etc/profile.d/modules.sh ']'
++++ '[' '' ']'
++++ . /etc/profile.d/modules.sh
+++++ [[ 2280 == 0 ]]
+++++ . /mnt/sw/lmod/setup.sh
+++++++ . /etc/os-release
++++++++ NAME='Rocky Linux'
++++++++ VERSION='8.10 (Green Obsidian)'
++++++++ ID=rocky
++++++++ ID_LIKE='rhel centos fedora'
++++++++ VERSION_ID=8.10
++++++++ PLATFORM_ID=platform:el8
++++++++ PRETTY_NAME='Rocky Linux 8.10 (Green Obsidian)'
++++++++ ANSI_COLOR='0;32'
++++++++ LOGO=fedora-logo-icon
++++++++ CPE_NAME=cpe:/o:rocky:rocky:8:GA
++++++++ HOME_URL=https://rockylinux.org/
++++++++ BUG_REPORT_URL=https://bugs.rockylinux.org/
++++++++ SUPPORT_END=2029-05-31
++++++++ ROCKY_SUPPORT_PRODUCT=Rocky-Linux-8
++++++++ ROCKY_SUPPORT_PRODUCT_VERSION=8.10
++++++++ REDHAT_SUPPORT_PRODUCT='Rocky Linux'
++++++++ REDHAT_SUPPORT_PRODUCT_VERSION=8.10
+++++++ echo rocky8
++++++ os=rocky8
+++++++ uname -m
++++++ arch=x86_64
++++++ [[ -z 1 ]]
++++++ [[ 1 = 1 ]]
++++++ lmod_root=/mnt/sw/lmod
++++++ lmod_os=/mnt/sw/lmod/x86_64/rocky8
++++++ old_MODULEPATH=/mnt/sw/lmod/x86_64/rocky8/modules
++++++ export LMOD_SITE_MODULEPATH=/mnt/sw/lmod/x86_64/rocky8/modules
++++++ LMOD_SITE_MODULEPATH=/mnt/sw/lmod/x86_64/rocky8/modules
++++++ export LMOD_RC=/mnt/sw/lmod/x86_64/rocky8/lmodrc.lua
++++++ LMOD_RC=/mnt/sw/lmod/x86_64/rocky8/lmodrc.lua
++++++ export LMOD_PACKAGE_PATH=/mnt/sw/lmod/site
++++++ LMOD_PACKAGE_PATH=/mnt/sw/lmod/site
++++++ export LMOD_SITE_MSG_FILE=/mnt/sw/lmod/site_msg.lua
++++++ LMOD_SITE_MSG_FILE=/mnt/sw/lmod/site_msg.lua
++++++ export 'LMOD_AVAIL_STYLE=system:<trim>:group'
++++++ LMOD_AVAIL_STYLE='system:<trim>:group'
++++++ export LMOD_ADMIN_FILE=/mnt/sw/lmod/admin.list
++++++ LMOD_ADMIN_FILE=/mnt/sw/lmod/admin.list
++++++ [[ rocky8 == rocky8 ]]
++++++ unset LMOD_SYSTEM_NAME
++++++ . /mnt/sw/lmod/x86_64/rocky8/lmod/lmod/init/profile
+++++++ '[' -z '' ']'
+++++++ LMOD_ALLOW_ROOT_USE=yes
+++++++ '[' -n '' ']'
+++++++ '[' yes '!=' yes ']'
+++++++ '[' -z /mnt/sw/nix/store/a5q3a7q7pvq33vkv14zndn7z1lgbib76-lmod-8.7.43/modulefiles ']'
+++++++ findExec READLINK_CMD /bin/readlink readlink
+++++++ Nm=READLINK_CMD
+++++++ confPath=/bin/readlink
+++++++ execNm=readlink
+++++++ eval READLINK_CMD=/bin/readlink
++++++++ READLINK_CMD=/bin/readlink
+++++++ '[' '!' -x /bin/readlink ']'
+++++++ unset Nm confPath execNm
+++++++ findExec PS_CMD /bin/ps ps
+++++++ Nm=PS_CMD
+++++++ confPath=/bin/ps
+++++++ execNm=ps
+++++++ eval PS_CMD=/bin/ps
++++++++ PS_CMD=/bin/ps
+++++++ '[' '!' -x /bin/ps ']'
+++++++ unset Nm confPath execNm
+++++++ findExec EXPR_CMD /bin/expr expr
+++++++ Nm=EXPR_CMD
+++++++ confPath=/bin/expr
+++++++ execNm=expr
+++++++ eval EXPR_CMD=/bin/expr
++++++++ EXPR_CMD=/bin/expr
+++++++ '[' '!' -x /bin/expr ']'
+++++++ unset Nm confPath execNm
+++++++ findExec BASENAME_CMD /bin/basename basename
+++++++ Nm=BASENAME_CMD
+++++++ confPath=/bin/basename
+++++++ execNm=basename
+++++++ eval BASENAME_CMD=/bin/basename
++++++++ BASENAME_CMD=/bin/basename
+++++++ '[' '!' -x /bin/basename ']'
+++++++ unset Nm confPath execNm
+++++++ unset -f findExec
+++++++ '[' -f /proc/4104987/exe ']'
++++++++ /bin/readlink /proc/4104987/exe
+++++++ my_shell=/usr/bin/bash
++++++++ /bin/expr /usr/bin/bash : '-*\(.*\)'
+++++++ my_shell=/usr/bin/bash
++++++++ /bin/basename /usr/bin/bash
+++++++ my_shell=bash
+++++++ case ${my_shell} in
+++++++ '[' -f /mnt/sw/nix/store/a5q3a7q7pvq33vkv14zndn7z1lgbib76-lmod-8.7.43/lmod/lmod/init/bash ']'
+++++++ . /mnt/sw/nix/store/a5q3a7q7pvq33vkv14zndn7z1lgbib76-lmod-8.7.43/lmod/lmod/init/bash
++++++++ '[' -z '' ']'
++++++++ case "$-" in
++++++++ __lmod_vx=x
++++++++ '[' -n x ']'
++++++++ set +x
+Shell debugging temporarily silenced: export LMOD_SH_DBG_ON=1 for this output (/mnt/sw/nix/store/a5q3a7q7pvq33vkv14zndn7z1lgbib76-lmod-8.7.43/lmod/lmod/init/bash)
+Shell debugging restarted
++++++++ unset __lmod_vx
+++++++ unset my_shell PS_CMD EXPR_CMD BASENAME_CMD MODULEPATH_INIT LMOD_ALLOW_ROOT_USE READLINK_CMD
++++++ [[ -z 1 ]]
++++++ [[ -n /mnt/sw/lmod/x86_64/rocky8/modules ]]
++++++ [[ /mnt/sw/lmod/x86_64/rocky8/modules != /mnt/sw/lmod/x86_64/rocky8/modules ]]
++++++ module refresh
++++++ '[' -z '' ']'
++++++ case "$-" in
++++++ __lmod_sh_dbg=x
++++++ '[' -n x ']'
++++++ set +x
+Shell debugging temporarily silenced: export LMOD_SH_DBG_ON=1 for Lmod's output
+Shell debugging restarted
++++++ unset __lmod_sh_dbg
++++++ return 0
++++++ unset old_MODULEPATH
++++ for i in /etc/profile.d/*.sh
++++ '[' -r /etc/profile.d/srvadmin-path.sh ']'
++++ '[' '' ']'
++++ . /etc/profile.d/srvadmin-path.sh
+++++ /bin/grep -q /opt/dell/srvadmin/bin
+++++ echo /mnt/home/jwu10/venv/neds/bin:/mnt/sw/nix/store/zlzq2k4r6gvpfrlzhaif4pfp63fsar8s-fftw-3.3.10/bin:/mnt/sw/nix/store/21z9p9bxm77iqvrvyavrqc3kqvjkrljk-ffmpeg-full-7.1.1-bin/bin:/mnt/sw/nix/store/hfz0assy0i6nxj3l7f3vfl6md1794lfs-cuda-12.5.1/bin:/mnt/sw/nix/store/7kfpfhj104s5hynnhr5jzsrm25p4vwla-python-3.11.11-view/bin:/mnt/home/jwu10/.vscode/cli/servers/Stable-bf9252a2fb45be6893dd8870c0bf37e2e1766d61/server/bin/remote-cli:/mnt/sw/nix/store/1fjr9h1k55mcxz6kvyszh7qb4cvnl4wp-openblas-0.3.29/bin:/mnt/sw/fi/bin:/mnt/sw/fi/vscode-jupyterhub/bin:/mnt/sw/nix/state/profiles/x86_64/rocky8/jupyter-2.4/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/dell/srvadmin/bin:/mnt/home/jwu10/.local/bin:/mnt/home/jwu10/.vscode-server/extensions/ms-python.debugpy-2025.16.0-linux-x64/bundled/scripts/noConfigScripts
+++++ /bin/grep -q /opt/dell/srvadmin/sbin
+++++ echo /mnt/home/jwu10/venv/neds/bin:/mnt/sw/nix/store/zlzq2k4r6gvpfrlzhaif4pfp63fsar8s-fftw-3.3.10/bin:/mnt/sw/nix/store/21z9p9bxm77iqvrvyavrqc3kqvjkrljk-ffmpeg-full-7.1.1-bin/bin:/mnt/sw/nix/store/hfz0assy0i6nxj3l7f3vfl6md1794lfs-cuda-12.5.1/bin:/mnt/sw/nix/store/7kfpfhj104s5hynnhr5jzsrm25p4vwla-python-3.11.11-view/bin:/mnt/home/jwu10/.vscode/cli/servers/Stable-bf9252a2fb45be6893dd8870c0bf37e2e1766d61/server/bin/remote-cli:/mnt/sw/nix/store/1fjr9h1k55mcxz6kvyszh7qb4cvnl4wp-openblas-0.3.29/bin:/mnt/sw/fi/bin:/mnt/sw/fi/vscode-jupyterhub/bin:/mnt/sw/nix/state/profiles/x86_64/rocky8/jupyter-2.4/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/dell/srvadmin/bin:/mnt/home/jwu10/.local/bin:/mnt/home/jwu10/.vscode-server/extensions/ms-python.debugpy-2025.16.0-linux-x64/bundled/scripts/noConfigScripts
++++++ /usr/bin/id -u
+++++ '[' 2280 = 0 ']'
++++ for i in /etc/profile.d/*.sh
++++ '[' -r /etc/profile.d/ssh.sh ']'
++++ '[' '' ']'
++++ . /etc/profile.d/ssh.sh
++++++ id -u
+++++ '[' 2280 '!=' 0 ']'
+++++ '[' '!' -f /mnt/home/jwu10/.ssh/id_ecdsa ']'
++++ for i in /etc/profile.d/*.sh
++++ '[' -r /etc/profile.d/vim.sh ']'
++++ '[' '' ']'
++++ . /etc/profile.d/vim.sh
+++++ '[' -n '4.4.20(1)-release' -o -n '' -o -n '' ']'
++++++ /usr/bin/id -u
+++++ '[' 2280 -le 200 ']'
+++++ alias vi
+++++ alias vi=vim
++++ for i in /etc/profile.d/*.sh
++++ '[' -r /etc/profile.d/which2.sh ']'
++++ '[' '' ']'
++++ . /etc/profile.d/which2.sh
+++++ case "$(basename $(readlink /proc/$$/exe))" in
+++++++ readlink /proc/4104987/exe
++++++ basename /usr/bin/bash
+++++ which_declare='declare -f'
+++++ which_opt=-f
+++++ export which_declare
+++++ export -f which
++++ unset i
++++ unset -f pathmunge
+++ module load python
+++ '[' -z '' ']'
+++ case "$-" in
+++ __lmod_sh_dbg=x
+++ '[' -n x ']'
+++ set +x
+Shell debugging temporarily silenced: export LMOD_SH_DBG_ON=1 for Lmod's output
+Shell debugging restarted
+++ unset __lmod_sh_dbg
+++ return 0
+++ module load cuda cudnn ffmpeg fftw
+++ '[' -z '' ']'
+++ case "$-" in
+++ __lmod_sh_dbg=x
+++ '[' -n x ']'
+++ set +x
+Shell debugging temporarily silenced: export LMOD_SH_DBG_ON=1 for Lmod's output
+Shell debugging restarted
+++ unset __lmod_sh_dbg
+++ return 0
+++ alias 'activate_vae=source activate ~/venv/vae/bin/activate'
++ echo /tmp
+/tmp
++ source /mnt/home/jwu10/venv/neds/bin/activate
+++ deactivate nondestructive
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
+++ '[' -n '' ']'
+++ unset VIRTUAL_ENV
+++ unset VIRTUAL_ENV_PROMPT
+++ '[' '!' nondestructive = nondestructive ']'
+++ VIRTUAL_ENV=/mnt/home/jwu10/venv/neds
+++ export VIRTUAL_ENV
+++ _OLD_VIRTUAL_PATH=/mnt/sw/nix/store/zlzq2k4r6gvpfrlzhaif4pfp63fsar8s-fftw-3.3.10/bin:/mnt/sw/nix/store/21z9p9bxm77iqvrvyavrqc3kqvjkrljk-ffmpeg-full-7.1.1-bin/bin:/mnt/sw/nix/store/hfz0assy0i6nxj3l7f3vfl6md1794lfs-cuda-12.5.1/bin:/mnt/sw/nix/store/7kfpfhj104s5hynnhr5jzsrm25p4vwla-python-3.11.11-view/bin:/mnt/home/jwu10/venv/neds/bin:/mnt/home/jwu10/.vscode/cli/servers/Stable-bf9252a2fb45be6893dd8870c0bf37e2e1766d61/server/bin/remote-cli:/mnt/sw/nix/store/1fjr9h1k55mcxz6kvyszh7qb4cvnl4wp-openblas-0.3.29/bin:/mnt/sw/fi/bin:/mnt/sw/fi/vscode-jupyterhub/bin:/mnt/sw/nix/state/profiles/x86_64/rocky8/jupyter-2.4/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/dell/srvadmin/bin:/mnt/home/jwu10/.local/bin:/mnt/home/jwu10/.vscode-server/extensions/ms-python.debugpy-2025.16.0-linux-x64/bundled/scripts/noConfigScripts
+++ PATH=/mnt/home/jwu10/venv/neds/bin:/mnt/sw/nix/store/zlzq2k4r6gvpfrlzhaif4pfp63fsar8s-fftw-3.3.10/bin:/mnt/sw/nix/store/21z9p9bxm77iqvrvyavrqc3kqvjkrljk-ffmpeg-full-7.1.1-bin/bin:/mnt/sw/nix/store/hfz0assy0i6nxj3l7f3vfl6md1794lfs-cuda-12.5.1/bin:/mnt/sw/nix/store/7kfpfhj104s5hynnhr5jzsrm25p4vwla-python-3.11.11-view/bin:/mnt/home/jwu10/venv/neds/bin:/mnt/home/jwu10/.vscode/cli/servers/Stable-bf9252a2fb45be6893dd8870c0bf37e2e1766d61/server/bin/remote-cli:/mnt/sw/nix/store/1fjr9h1k55mcxz6kvyszh7qb4cvnl4wp-openblas-0.3.29/bin:/mnt/sw/fi/bin:/mnt/sw/fi/vscode-jupyterhub/bin:/mnt/sw/nix/state/profiles/x86_64/rocky8/jupyter-2.4/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/dell/srvadmin/bin:/mnt/home/jwu10/.local/bin:/mnt/home/jwu10/.vscode-server/extensions/ms-python.debugpy-2025.16.0-linux-x64/bundled/scripts/noConfigScripts
+++ export PATH
+++ '[' -n '' ']'
+++ '[' -z '' ']'
+++ _OLD_VIRTUAL_PS1=
+++ PS1='(neds) '
+++ export PS1
+++ VIRTUAL_ENV_PROMPT='(neds) '
+++ export VIRTUAL_ENV_PROMPT
+++ hash -r
++ cd ..
++ num_sessions=1
++ eid=754b74d5-7a06-4004-ae0c-72a10b6ed2e6
++ train_mode=train
++ model_mode=mm
++ dummy_size=0
++ mask_ratio=0.1
++ search=False
++ task_var=random
+++ pwd
++ config_dir=/mnt/home/jwu10/working/NEDS/src/configs
++ data_path=/mnt/home/jwu10/working/ceph/data/ibl/datasets
++ '[' False = True ']'
++ echo 'Not doing hyperparameter search'
+Not doing hyperparameter search
++ search=
++ base_path=./
++ '[' train = finetune ']'
++ python_file=src/train.py
++ '[' '' = --search ']'
++ '[' mm = mm ']'
++ echo 'Training multimodal model:'
+Training multimodal model:
++ python src/train.py --eid 754b74d5-7a06-4004-ae0c-72a10b6ed2e6 --base_path ./ --mask_ratio 0.1 --mixed_training --num_sessions 1 --dummy_size 0 --model_mode mm --enc_task_var random --num_tune_sample 30 --config_dir /mnt/home/jwu10/working/NEDS/src/configs --data_path /mnt/home/jwu10/working/ceph/data/ibl/datasets
+INFO:root:No hyperparameter search, Starting training
+INFO:root:EID: 754b74d5-7a06-4004-ae0c-72a10b6ed2e6 model mode: mm mask ratio: 0.1
+INFO:root:Available modality: ['ap', 'choice', 'block', 'wheel-speed', 'whisker-motion-energy']
+/mnt/home/jwu10/working/NEDS/src/utils/dataset_utils.py:178: FutureWarning: list_datasets is deprecated and will be removed in the next major version of datasets. Use 'huggingface_hub.list_datasets' instead.
+  all_datasets = list_datasets()
+HTTP Error 429 thrown while requesting GET https://huggingface.co/api/datasets?sort=trendingScore&cursor=eyIkb3IiOlt7InRyZW5kaW5nU2NvcmUiOjAsIl9pZCI6eyIkZ3QiOiI2OGQzMDE3YzE0NThiZWNjM2VjZmZmNGIifX0seyJ0cmVuZGluZ1Njb3JlIjp7IiRsdCI6MH19LHsidHJlbmRpbmdTY29yZSI6bnVsbH1dfQ%3D%3D
+WARNING:huggingface_hub.utils._http:HTTP Error 429 thrown while requesting GET https://huggingface.co/api/datasets?sort=trendingScore&cursor=eyIkb3IiOlt7InRyZW5kaW5nU2NvcmUiOjAsIl9pZCI6eyIkZ3QiOiI2OGQzMDE3YzE0NThiZWNjM2VjZmZmNGIifX0seyJ0cmVuZGluZ1Njb3JlIjp7IiRsdCI6MH19LHsidHJlbmRpbmdTY29yZSI6bnVsbH1dfQ%3D%3D
+Retrying in 1s [Retry 1/20].
+WARNING:huggingface_hub.utils._http:Retrying in 1s [Retry 1/20].
+HTTP Error 429 thrown while requesting GET https://huggingface.co/api/datasets?sort=trendingScore&cursor=eyIkb3IiOlt7InRyZW5kaW5nU2NvcmUiOjAsIl9pZCI6eyIkZ3QiOiI2OGQzMDE3YzE0NThiZWNjM2VjZmZmNGIifX0seyJ0cmVuZGluZ1Njb3JlIjp7IiRsdCI6MH19LHsidHJlbmRpbmdTY29yZSI6bnVsbH1dfQ%3D%3D
+WARNING:huggingface_hub.utils._http:HTTP Error 429 thrown while requesting GET https://huggingface.co/api/datasets?sort=trendingScore&cursor=eyIkb3IiOlt7InRyZW5kaW5nU2NvcmUiOjAsIl9pZCI6eyIkZ3QiOiI2OGQzMDE3YzE0NThiZWNjM2VjZmZmNGIifX0seyJ0cmVuZGluZ1Njb3JlIjp7IiRsdCI6MH19LHsidHJlbmRpbmdTY29yZSI6bnVsbH1dfQ%3D%3D
+Retrying in 2s [Retry 2/20].
+WARNING:huggingface_hub.utils._http:Retrying in 2s [Retry 2/20].
+HTTP Error 429 thrown while requesting GET https://huggingface.co/api/datasets?sort=trendingScore&cursor=eyIkb3IiOlt7InRyZW5kaW5nU2NvcmUiOjAsIl9pZCI6eyIkZ3QiOiI2OGQzMDE3YzE0NThiZWNjM2VjZmZmNGIifX0seyJ0cmVuZGluZ1Njb3JlIjp7IiRsdCI6MH19LHsidHJlbmRpbmdTY29yZSI6bnVsbH1dfQ%3D%3D
+WARNING:huggingface_hub.utils._http:HTTP Error 429 thrown while requesting GET https://huggingface.co/api/datasets?sort=trendingScore&cursor=eyIkb3IiOlt7InRyZW5kaW5nU2NvcmUiOjAsIl9pZCI6eyIkZ3QiOiI2OGQzMDE3YzE0NThiZWNjM2VjZmZmNGIifX0seyJ0cmVuZGluZ1Njb3JlIjp7IiRsdCI6MH19LHsidHJlbmRpbmdTY29yZSI6bnVsbH1dfQ%3D%3D
+Retrying in 4s [Retry 3/20].
+WARNING:huggingface_hub.utils._http:Retrying in 4s [Retry 3/20].
+HTTP Error 429 thrown while requesting GET https://huggingface.co/api/datasets?sort=trendingScore&cursor=eyIkb3IiOlt7InRyZW5kaW5nU2NvcmUiOjAsIl9pZCI6eyIkZ3QiOiI2OGQzMDE3YzE0NThiZWNjM2VjZmZmNGIifX0seyJ0cmVuZGluZ1Njb3JlIjp7IiRsdCI6MH19LHsidHJlbmRpbmdTY29yZSI6bnVsbH1dfQ%3D%3D
+WARNING:huggingface_hub.utils._http:HTTP Error 429 thrown while requesting GET https://huggingface.co/api/datasets?sort=trendingScore&cursor=eyIkb3IiOlt7InRyZW5kaW5nU2NvcmUiOjAsIl9pZCI6eyIkZ3QiOiI2OGQzMDE3YzE0NThiZWNjM2VjZmZmNGIifX0seyJ0cmVuZGluZ1Njb3JlIjp7IiRsdCI6MH19LHsidHJlbmRpbmdTY29yZSI6bnVsbH1dfQ%3D%3D
+Retrying in 8s [Retry 4/20].
+WARNING:huggingface_hub.utils._http:Retrying in 8s [Retry 4/20].
+HTTP Error 429 thrown while requesting GET https://huggingface.co/api/datasets?sort=trendingScore&cursor=eyIkb3IiOlt7InRyZW5kaW5nU2NvcmUiOjAsIl9pZCI6eyIkZ3QiOiI2OGQzMDE3YzE0NThiZWNjM2VjZmZmNGIifX0seyJ0cmVuZGluZ1Njb3JlIjp7IiRsdCI6MH19LHsidHJlbmRpbmdTY29yZSI6bnVsbH1dfQ%3D%3D
+WARNING:huggingface_hub.utils._http:HTTP Error 429 thrown while requesting GET https://huggingface.co/api/datasets?sort=trendingScore&cursor=eyIkb3IiOlt7InRyZW5kaW5nU2NvcmUiOjAsIl9pZCI6eyIkZ3QiOiI2OGQzMDE3YzE0NThiZWNjM2VjZmZmNGIifX0seyJ0cmVuZGluZ1Njb3JlIjp7IiRsdCI6MH19LHsidHJlbmRpbmdTY29yZSI6bnVsbH1dfQ%3D%3D
+Retrying in 8s [Retry 5/20].
+WARNING:huggingface_hub.utils._http:Retrying in 8s [Retry 5/20].
+HTTP Error 429 thrown while requesting GET https://huggingface.co/api/datasets?sort=trendingScore&cursor=eyIkb3IiOlt7InRyZW5kaW5nU2NvcmUiOjAsIl9pZCI6eyIkZ3QiOiI2OGQzMDE3YzE0NThiZWNjM2VjZmZmNGIifX0seyJ0cmVuZGluZ1Njb3JlIjp7IiRsdCI6MH19LHsidHJlbmRpbmdTY29yZSI6bnVsbH1dfQ%3D%3D
+WARNING:huggingface_hub.utils._http:HTTP Error 429 thrown while requesting GET https://huggingface.co/api/datasets?sort=trendingScore&cursor=eyIkb3IiOlt7InRyZW5kaW5nU2NvcmUiOjAsIl9pZCI6eyIkZ3QiOiI2OGQzMDE3YzE0NThiZWNjM2VjZmZmNGIifX0seyJ0cmVuZGluZ1Njb3JlIjp7IiRsdCI6MH19LHsidHJlbmRpbmdTY29yZSI6bnVsbH1dfQ%3D%3D
+Retrying in 8s [Retry 6/20].
+WARNING:huggingface_hub.utils._http:Retrying in 8s [Retry 6/20].
+HTTP Error 429 thrown while requesting GET https://huggingface.co/api/datasets?sort=trendingScore&cursor=eyIkb3IiOlt7InRyZW5kaW5nU2NvcmUiOjAsIl9pZCI6eyIkZ3QiOiI2OGQzMDE3YzE0NThiZWNjM2VjZmZmNGIifX0seyJ0cmVuZGluZ1Njb3JlIjp7IiRsdCI6MH19LHsidHJlbmRpbmdTY29yZSI6bnVsbH1dfQ%3D%3D
+WARNING:huggingface_hub.utils._http:HTTP Error 429 thrown while requesting GET https://huggingface.co/api/datasets?sort=trendingScore&cursor=eyIkb3IiOlt7InRyZW5kaW5nU2NvcmUiOjAsIl9pZCI6eyIkZ3QiOiI2OGQzMDE3YzE0NThiZWNjM2VjZmZmNGIifX0seyJ0cmVuZGluZ1Njb3JlIjp7IiRsdCI6MH19LHsidHJlbmRpbmdTY29yZSI6bnVsbH1dfQ%3D%3D
+Retrying in 8s [Retry 7/20].
+WARNING:huggingface_hub.utils._http:Retrying in 8s [Retry 7/20].
+HTTP Error 429 thrown while requesting GET https://huggingface.co/api/datasets?sort=trendingScore&cursor=eyIkb3IiOlt7InRyZW5kaW5nU2NvcmUiOjAsIl9pZCI6eyIkZ3QiOiI2OGQzMDE3YzE0NThiZWNjM2VjZmZmNGIifX0seyJ0cmVuZGluZ1Njb3JlIjp7IiRsdCI6MH19LHsidHJlbmRpbmdTY29yZSI6bnVsbH1dfQ%3D%3D
+WARNING:huggingface_hub.utils._http:HTTP Error 429 thrown while requesting GET https://huggingface.co/api/datasets?sort=trendingScore&cursor=eyIkb3IiOlt7InRyZW5kaW5nU2NvcmUiOjAsIl9pZCI6eyIkZ3QiOiI2OGQzMDE3YzE0NThiZWNjM2VjZmZmNGIifX0seyJ0cmVuZGluZ1Njb3JlIjp7IiRsdCI6MH19LHsidHJlbmRpbmdTY29yZSI6bnVsbH1dfQ%3D%3D
+Retrying in 8s [Retry 8/20].
+WARNING:huggingface_hub.utils._http:Retrying in 8s [Retry 8/20].
+HTTP Error 429 thrown while requesting GET https://huggingface.co/api/datasets?sort=trendingScore&cursor=eyIkb3IiOlt7InRyZW5kaW5nU2NvcmUiOjAsIl9pZCI6eyIkZ3QiOiI2OGQzMDE3YzE0NThiZWNjM2VjZmZmNGIifX0seyJ0cmVuZGluZ1Njb3JlIjp7IiRsdCI6MH19LHsidHJlbmRpbmdTY29yZSI6bnVsbH1dfQ%3D%3D
+WARNING:huggingface_hub.utils._http:HTTP Error 429 thrown while requesting GET https://huggingface.co/api/datasets?sort=trendingScore&cursor=eyIkb3IiOlt7InRyZW5kaW5nU2NvcmUiOjAsIl9pZCI6eyIkZ3QiOiI2OGQzMDE3YzE0NThiZWNjM2VjZmZmNGIifX0seyJ0cmVuZGluZ1Njb3JlIjp7IiRsdCI6MH19LHsidHJlbmRpbmdTY29yZSI6bnVsbH1dfQ%3D%3D
+Retrying in 8s [Retry 9/20].
+WARNING:huggingface_hub.utils._http:Retrying in 8s [Retry 9/20].
+HTTP Error 429 thrown while requesting GET https://huggingface.co/api/datasets?sort=trendingScore&cursor=eyIkb3IiOlt7InRyZW5kaW5nU2NvcmUiOjAsIl9pZCI6eyIkZ3QiOiI2OGQzMDE3YzE0NThiZWNjM2VjZmZmNGIifX0seyJ0cmVuZGluZ1Njb3JlIjp7IiRsdCI6MH19LHsidHJlbmRpbmdTY29yZSI6bnVsbH1dfQ%3D%3D
+WARNING:huggingface_hub.utils._http:HTTP Error 429 thrown while requesting GET https://huggingface.co/api/datasets?sort=trendingScore&cursor=eyIkb3IiOlt7InRyZW5kaW5nU2NvcmUiOjAsIl9pZCI6eyIkZ3QiOiI2OGQzMDE3YzE0NThiZWNjM2VjZmZmNGIifX0seyJ0cmVuZGluZ1Njb3JlIjp7IiRsdCI6MH19LHsidHJlbmRpbmdTY29yZSI6bnVsbH1dfQ%3D%3D
+Retrying in 8s [Retry 10/20].
+WARNING:huggingface_hub.utils._http:Retrying in 8s [Retry 10/20].
+HTTP Error 429 thrown while requesting GET https://huggingface.co/api/datasets?sort=trendingScore&cursor=eyIkb3IiOlt7InRyZW5kaW5nU2NvcmUiOjAsIl9pZCI6eyIkZ3QiOiI2OGQzMDE3YzE0NThiZWNjM2VjZmZmNGIifX0seyJ0cmVuZGluZ1Njb3JlIjp7IiRsdCI6MH19LHsidHJlbmRpbmdTY29yZSI6bnVsbH1dfQ%3D%3D
+WARNING:huggingface_hub.utils._http:HTTP Error 429 thrown while requesting GET https://huggingface.co/api/datasets?sort=trendingScore&cursor=eyIkb3IiOlt7InRyZW5kaW5nU2NvcmUiOjAsIl9pZCI6eyIkZ3QiOiI2OGQzMDE3YzE0NThiZWNjM2VjZmZmNGIifX0seyJ0cmVuZGluZ1Njb3JlIjp7IiRsdCI6MH19LHsidHJlbmRpbmdTY29yZSI6bnVsbH1dfQ%3D%3D
+Retrying in 8s [Retry 11/20].
+WARNING:huggingface_hub.utils._http:Retrying in 8s [Retry 11/20].
+HTTP Error 429 thrown while requesting GET https://huggingface.co/api/datasets?sort=trendingScore&cursor=eyIkb3IiOlt7InRyZW5kaW5nU2NvcmUiOjAsIl9pZCI6eyIkZ3QiOiI2OGQzMDE3YzE0NThiZWNjM2VjZmZmNGIifX0seyJ0cmVuZGluZ1Njb3JlIjp7IiRsdCI6MH19LHsidHJlbmRpbmdTY29yZSI6bnVsbH1dfQ%3D%3D
+WARNING:huggingface_hub.utils._http:HTTP Error 429 thrown while requesting GET https://huggingface.co/api/datasets?sort=trendingScore&cursor=eyIkb3IiOlt7InRyZW5kaW5nU2NvcmUiOjAsIl9pZCI6eyIkZ3QiOiI2OGQzMDE3YzE0NThiZWNjM2VjZmZmNGIifX0seyJ0cmVuZGluZ1Njb3JlIjp7IiRsdCI6MH19LHsidHJlbmRpbmdTY29yZSI6bnVsbH1dfQ%3D%3D
+Retrying in 8s [Retry 12/20].
+WARNING:huggingface_hub.utils._http:Retrying in 8s [Retry 12/20].
+HTTP Error 429 thrown while requesting GET https://huggingface.co/api/datasets?sort=trendingScore&cursor=eyIkb3IiOlt7InRyZW5kaW5nU2NvcmUiOjAsIl9pZCI6eyIkZ3QiOiI2OGQzMDE3YzE0NThiZWNjM2VjZmZmNGIifX0seyJ0cmVuZGluZ1Njb3JlIjp7IiRsdCI6MH19LHsidHJlbmRpbmdTY29yZSI6bnVsbH1dfQ%3D%3D
+WARNING:huggingface_hub.utils._http:HTTP Error 429 thrown while requesting GET https://huggingface.co/api/datasets?sort=trendingScore&cursor=eyIkb3IiOlt7InRyZW5kaW5nU2NvcmUiOjAsIl9pZCI6eyIkZ3QiOiI2OGQzMDE3YzE0NThiZWNjM2VjZmZmNGIifX0seyJ0cmVuZGluZ1Njb3JlIjp7IiRsdCI6MH19LHsidHJlbmRpbmdTY29yZSI6bnVsbH1dfQ%3D%3D
+Retrying in 8s [Retry 13/20].
+WARNING:huggingface_hub.utils._http:Retrying in 8s [Retry 13/20].
+HTTP Error 429 thrown while requesting GET https://huggingface.co/api/datasets?sort=trendingScore&cursor=eyIkb3IiOlt7InRyZW5kaW5nU2NvcmUiOjAsIl9pZCI6eyIkZ3QiOiI2OGQzMDE3YzE0NThiZWNjM2VjZmZmNGIifX0seyJ0cmVuZGluZ1Njb3JlIjp7IiRsdCI6MH19LHsidHJlbmRpbmdTY29yZSI6bnVsbH1dfQ%3D%3D
+WARNING:huggingface_hub.utils._http:HTTP Error 429 thrown while requesting GET https://huggingface.co/api/datasets?sort=trendingScore&cursor=eyIkb3IiOlt7InRyZW5kaW5nU2NvcmUiOjAsIl9pZCI6eyIkZ3QiOiI2OGQzMDE3YzE0NThiZWNjM2VjZmZmNGIifX0seyJ0cmVuZGluZ1Njb3JlIjp7IiRsdCI6MH19LHsidHJlbmRpbmdTY29yZSI6bnVsbH1dfQ%3D%3D
+Retrying in 8s [Retry 14/20].
+WARNING:huggingface_hub.utils._http:Retrying in 8s [Retry 14/20].
+HTTP Error 429 thrown while requesting GET https://huggingface.co/api/datasets?sort=trendingScore&cursor=eyIkb3IiOlt7InRyZW5kaW5nU2NvcmUiOjAsIl9pZCI6eyIkZ3QiOiI2OGQzMDE3YzE0NThiZWNjM2VjZmZmNGIifX0seyJ0cmVuZGluZ1Njb3JlIjp7IiRsdCI6MH19LHsidHJlbmRpbmdTY29yZSI6bnVsbH1dfQ%3D%3D
+WARNING:huggingface_hub.utils._http:HTTP Error 429 thrown while requesting GET https://huggingface.co/api/datasets?sort=trendingScore&cursor=eyIkb3IiOlt7InRyZW5kaW5nU2NvcmUiOjAsIl9pZCI6eyIkZ3QiOiI2OGQzMDE3YzE0NThiZWNjM2VjZmZmNGIifX0seyJ0cmVuZGluZ1Njb3JlIjp7IiRsdCI6MH19LHsidHJlbmRpbmdTY29yZSI6bnVsbH1dfQ%3D%3D
+Retrying in 8s [Retry 15/20].
+WARNING:huggingface_hub.utils._http:Retrying in 8s [Retry 15/20].
+HTTP Error 429 thrown while requesting GET https://huggingface.co/api/datasets?sort=trendingScore&cursor=eyIkb3IiOlt7InRyZW5kaW5nU2NvcmUiOjAsIl9pZCI6eyIkZ3QiOiI2OGQzMDE3YzE0NThiZWNjM2VjZmZmNGIifX0seyJ0cmVuZGluZ1Njb3JlIjp7IiRsdCI6MH19LHsidHJlbmRpbmdTY29yZSI6bnVsbH1dfQ%3D%3D
+WARNING:huggingface_hub.utils._http:HTTP Error 429 thrown while requesting GET https://huggingface.co/api/datasets?sort=trendingScore&cursor=eyIkb3IiOlt7InRyZW5kaW5nU2NvcmUiOjAsIl9pZCI6eyIkZ3QiOiI2OGQzMDE3YzE0NThiZWNjM2VjZmZmNGIifX0seyJ0cmVuZGluZ1Njb3JlIjp7IiRsdCI6MH19LHsidHJlbmRpbmdTY29yZSI6bnVsbH1dfQ%3D%3D
+Retrying in 8s [Retry 16/20].
+WARNING:huggingface_hub.utils._http:Retrying in 8s [Retry 16/20].
+HTTP Error 429 thrown while requesting GET https://huggingface.co/api/datasets?sort=trendingScore&cursor=eyIkb3IiOlt7InRyZW5kaW5nU2NvcmUiOjAsIl9pZCI6eyIkZ3QiOiI2OGQzMDE3YzE0NThiZWNjM2VjZmZmNGIifX0seyJ0cmVuZGluZ1Njb3JlIjp7IiRsdCI6MH19LHsidHJlbmRpbmdTY29yZSI6bnVsbH1dfQ%3D%3D
+WARNING:huggingface_hub.utils._http:HTTP Error 429 thrown while requesting GET https://huggingface.co/api/datasets?sort=trendingScore&cursor=eyIkb3IiOlt7InRyZW5kaW5nU2NvcmUiOjAsIl9pZCI6eyIkZ3QiOiI2OGQzMDE3YzE0NThiZWNjM2VjZmZmNGIifX0seyJ0cmVuZGluZ1Njb3JlIjp7IiRsdCI6MH19LHsidHJlbmRpbmdTY29yZSI6bnVsbH1dfQ%3D%3D
+Retrying in 8s [Retry 17/20].
+WARNING:huggingface_hub.utils._http:Retrying in 8s [Retry 17/20].
+HTTP Error 429 thrown while requesting GET https://huggingface.co/api/datasets?sort=trendingScore&cursor=eyIkb3IiOlt7InRyZW5kaW5nU2NvcmUiOjAsIl9pZCI6eyIkZ3QiOiI2OGQzMDE3YzE0NThiZWNjM2VjZmZmNGIifX0seyJ0cmVuZGluZ1Njb3JlIjp7IiRsdCI6MH19LHsidHJlbmRpbmdTY29yZSI6bnVsbH1dfQ%3D%3D
+WARNING:huggingface_hub.utils._http:HTTP Error 429 thrown while requesting GET https://huggingface.co/api/datasets?sort=trendingScore&cursor=eyIkb3IiOlt7InRyZW5kaW5nU2NvcmUiOjAsIl9pZCI6eyIkZ3QiOiI2OGQzMDE3YzE0NThiZWNjM2VjZmZmNGIifX0seyJ0cmVuZGluZ1Njb3JlIjp7IiRsdCI6MH19LHsidHJlbmRpbmdTY29yZSI6bnVsbH1dfQ%3D%3D
+Retrying in 8s [Retry 18/20].
+WARNING:huggingface_hub.utils._http:Retrying in 8s [Retry 18/20].
+Global seed set to 42.
+Total session-wise datasets found:  0
+Traceback (most recent call last):
+  File "/mnt/home/jwu10/working/NEDS/src/train.py", line 510, in <module>
+    main()
+  File "/mnt/home/jwu10/working/NEDS/src/train.py", line 147, in main
+    train_dataset, val_dataset, test_dataset, meta_data = load_ibl_dataset(
+                                                          ^^^^^^^^^^^^^^^^^
+  File "/mnt/home/jwu10/working/NEDS/src/utils/dataset_utils.py", line 217, in load_ibl_dataset
+    raise ValueError(f"Dataset with eid: {eid} not found in the user's datasets")
+ValueError: Dataset with eid: 754b74d5-7a06-4004-ae0c-72a10b6ed2e6 not found in the user's datasets
++ conda deactivate
+/var/spool/slurmd/job5736823/slurm_script: line 130: conda: command not found
++ cd script
