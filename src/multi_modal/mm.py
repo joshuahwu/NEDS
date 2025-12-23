@@ -24,8 +24,11 @@ from multi_modal.mm_utils import create_context_mask
 
 DEFAULT_CONFIG = "src/configs/multi_modal/mm.yaml"
 
-STATIC_VARS = ["choice", "block"]
-DYNAMIC_VARS = ["wheel", "whisker"]
+# STATIC_VARS = ["choice", "block"]
+# DYNAMIC_VARS = ["wheel", "whisker"]
+STATIC_VARS = []
+DYNAMIC_VARS = ["distance"]
+
 
 @dataclass
 class MultiModalOutput(ModelOutput):
@@ -76,19 +79,33 @@ class MultiModal(nn.Module):
         )
         self.encoder_norm = nn.LayerNorm(self.hidden_size) 
 
+        # self.num_class = {
+        #     "spike": None, "wheel": 1, "whisker": 1, "choice": 2, "block": 3,
+        # }
+        # self.mod_type = {
+        #     "spike": "spike", 
+        #     "choice": "static", 
+        #     "block": "static",
+        #     "wheel": "dynamic", 
+        #     "whisker": "dynamic",
+        # }
+
+        # self.mod_loss = {
+        #     "spike": nn.PoissonNLLLoss(reduction="none", log_input=True),
+        #     "dynamic": nn.MSELoss(reduction="none"),
+        #     "static": nn.CrossEntropyLoss(reduction="none") if "choice" in self.avail_beh else nn.MSELoss(reduction="none")
+        # }
+
         self.num_class = {
-            "spike": None, "wheel": 1, "whisker": 1, "choice": 2, "block": 3,
+            "trace": None, "distance": 1
         }
         self.mod_type = {
-            "spike": "spike", 
-            "choice": "static", 
-            "block": "static",
-            "wheel": "dynamic", 
-            "whisker": "dynamic",
+            "trace": "trace", 
+            "distance": "dynamic"
         }
 
         self.mod_loss = {
-            "spike": nn.PoissonNLLLoss(reduction="none", log_input=True),
+            "trace": nn.PoissonNLLLoss(reduction="none", log_input=True),
             "dynamic": nn.MSELoss(reduction="none"),
             "static": nn.CrossEntropyLoss(reduction="none") if "choice" in self.avail_beh else nn.MSELoss(reduction="none")
         }
@@ -101,7 +118,8 @@ class MultiModal(nn.Module):
         # Trick to handle incompatibility between unimodal and multimodal outputs
         # Can we improve this in the future?
         if self.model_mode == "encoding":
-            mod_list = ["spike"]
+            # mod_list = ["spike"]
+            mod_list = ["trace"]
             _eid_list = {k: v for k, v in self.eid_list.items()}
             n_channels = self.hidden_size * len(self.avail_beh)
         else:
@@ -209,14 +227,14 @@ class MultiModal(nn.Module):
                     n_examples, preds, targets
                     continue                
                 static_targets[mod], static_preds[mod] = targets.squeeze(1), preds.argmax(-1) 
-                if mod in ["choice", "block"]:
+                if mod in ["choice", "block"]: # yw: no need to modify here for static classification
                     targets = F.one_hot(
                         targets.to(torch.int64), num_classes=self.num_class[mod]
                     ).squeeze(1)          
                 else:
                     targets = targets.reshape(-1, 1)
                 loss = self.mod_loss[mod_type](preds.float(), targets.float()).sum() / n_examples
-                if mod in ["choice", "block"]:
+                if mod in ["choice", "block"]: # yw: no need to modify here for static classification
                     preds, targets = preds.argmax(-1), targets.argmax(-1)
             
             mod_loss[mod] = loss
@@ -235,10 +253,12 @@ class MultiModal(nn.Module):
         # Trick to handle incompatibility between unimodal and multimodal outputs
         # Can we improve this in the future?
         output_mod_dict = {}
-        eid = mod_dict["spike"]["eid"]
+        # eid = mod_dict["spike"]["eid"]
+        eid = mod_dict["trace"]["eid"]
 
         if self.model_mode == "encoding":
-            mod_list = ["spike"]
+            # mod_list = ["spike"]
+            mod_list = ["trace"]
         else:
             mod_list = self.avail_beh
 
@@ -278,7 +298,8 @@ class MultiModal(nn.Module):
 
     def _prepare_mixed_masking(self, mod_dict):
                     
-        tmp = mod_dict["spike"]["inputs"]
+        # tmp = mod_dict["spike"]["inputs"]
+        tmp = mod_dict["trace"]["inputs"]
         
         masking_schemes = [
             "encoding", "decoding", "self-spike", "self-behavior", "random_token"
@@ -299,20 +320,32 @@ class MultiModal(nn.Module):
                     "self-behavior": all_zeros,
                     "random_token": self.masker(tmp, None, "temporal")[1],
                 }
+            if mod == "trace":
+                mask_map[mod] = {
+                    "encoding": all_ones,
+                    "decoding": all_zeros,
+                    "self-spike": self.masker(tmp, None, "temporal")[1], # yw: "self-spike" unchanged all repo
+                    "self-behavior": all_zeros,
+                    "random_token": self.masker(tmp, None, "temporal")[1],
+                }
             elif mod in DYNAMIC_VARS+STATIC_VARS:
                 mask_map[mod] = {
-                    "encoding": 1 - mask_map["spike"]["encoding"],
-                    "decoding": 1 - mask_map["spike"]["decoding"],
+                    # "encoding": 1 - mask_map["spike"]["encoding"],
+                    # "decoding": 1 - mask_map["spike"]["decoding"],
+                    "encoding": 1 - mask_map["trace"]["encoding"],
+                    "decoding": 1 - mask_map["trace"]["decoding"],
                     "self-spike": all_zeros,
                     "self-behavior": self.masker(tmp, None, "temporal")[1],
-                    "random_token": mask_map["spike"]["random_token"],
+                    # "random_token": mask_map["spike"]["random_token"],
+                    "random_token": mask_map["trace"]["random_token"],
                 }
         return mask_map, selected_schemes
 
     
     def forward(self, mod_dict: Dict[str, Dict[str, torch.Tensor]]) -> MultiModalOutput:
 
-        if self.model_mode == "mm" and mod_dict["spike"]["training_mode"] == "mixed":
+        # if self.model_mode == "mm" and mod_dict["spike"]["training_mode"] == "mixed":
+        if self.model_mode == "mm" and mod_dict["trace"]["training_mode"] == "mixed":
             mask_map, selected_schemes = self._prepare_mixed_masking(mod_dict)
 
         for mod, d in mod_dict.items():

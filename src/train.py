@@ -17,7 +17,7 @@ from ray import tune, train
 from ray.tune.schedulers import ASHAScheduler
 
 from utils.utils import set_seed, dummy_load
-from utils.dataset_utils import load_ibl_dataset
+from utils.dataset_utils import load_ibl_dataset, load_tdunn_dataset
 from utils.config_utils import config_from_kwargs, update_config
 
 from loader.make_loader import make_loader
@@ -31,15 +31,16 @@ def main(tune_config=None):
 
 
     neural_acronyms = {
-        "ap": "spike"
+        # "ap": "spike"
+        "ca": "traces",
     }
     static_acronyms = {
-        "choice": "choice", 
-        "block": "block"
+        # "choice": "choice", 
+        # "block": "block"
     }
     dynamic_acronyms = {
-        "wheel-speed": "wheel", 
-        "whisker-motion-energy": "whisker"
+        "inter-anlimal-distance": "distance", 
+        # "whisker-motion-energy": "whisker"
     }
 
     if args.num_sessions == 1:
@@ -145,9 +146,9 @@ def main(tune_config=None):
     # ---------
     # LOAD DATA
     # ---------
-    train_dataset, val_dataset, test_dataset, meta_data = load_ibl_dataset(
+    train_dataset, val_dataset, test_dataset, meta_data = load_tdunn_dataset(
         cache_dir=args.data_path,
-        aligned_data_dir=f"{args.data_path}/{eid}_aligned",  
+        aligned_data_dir=f"{args.data_path}/{eid}_tdunn_aligned",  # yw: this path is used, other params are not used
         num_sessions=args.num_sessions,
         eid = eid if args.num_sessions == 1 else None,
         use_re=True,
@@ -366,7 +367,7 @@ def main(tune_config=None):
     total_tokens = n_mods*n_tokens_per_mod*num_train
     logging.info(f"Total tokens: {total_tokens}")
 
-    trial_length = 2 # Seconds
+    trial_length = 2 # Seconds #TODO: change this
     total_neurons = sum(list(meta_data["eid_list"].values()))
     total_hours = num_train * trial_length / 3_600
     neuron_hours = total_neurons * total_hours
@@ -442,7 +443,8 @@ if __name__ == "__main__":
     ap.add_argument("--enc_task_var", type=str, default="all")
     ap.add_argument(
         "--modality", nargs="+", 
-        default=["ap", "wheel-speed", "whisker-motion-energy", "choice", "block"]
+        # default=["ap", "wheel-speed", "whisker-motion-energy", "choice", "block"]
+        default=["ca", "inter-anlimal-distance"]
     )
     ap.add_argument("--continue_pretrain", action="store_true")
     ap.add_argument("--multi_gpu", action="store_true")

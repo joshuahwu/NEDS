@@ -21,6 +21,7 @@ class DATASET_MODES:
     trainval = "trainval"
 
 DATA_COLUMNS = ['spikes_sparse_data', 'spikes_sparse_indices', 'spikes_sparse_indptr', 'spikes_sparse_shape','cluster_depths']
+# yw should not been used for our datasets
 
 PROJ_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TARGET_EIDS=f"{PROJ_DIR}/data/train_eids.txt"
@@ -372,6 +373,205 @@ def load_ibl_dataset(
         raise ValueError("Invalid split method. Please choose either 'random_split' or 'session_based'")
     
     return train_dataset, val_dataset, test_dataset, meta_data
+
+
+
+def load_tdunn_dataset(
+    cache_dir,
+    user_or_org_name='ibl-repro-ephys',
+    aligned_data_dir=None,
+    train_aligned=True,
+    eid=None, # specify 1 session for training, random_split will be used
+    num_sessions=5, # total number of sessions for training and testing
+    split_method="session_based",
+    train_session_eid=[],
+    test_session_eid=[], # specify session eids for testing, session_based will be used
+    split_size = 0.1,
+    mode = "train",
+    batch_size=16,
+    use_re=False,
+    seed=42
+):
+
+    if aligned_data_dir:
+        dataset = load_from_disk(aligned_data_dir)
+        # if dataset does not have a 'train' key, it is a single session dataset
+
+        try:
+            binned_traces = dataset["train"]["traces_sparse_data"][0]
+            binned_indices = dataset["train"]["traces_sparse_indices"][0]
+            binned_indptr = dataset["train"]["traces_sparse_indptr"][0]
+            binned_shape = dataset["train"]["traces_sparse_shape"][0]
+
+            binned_spikes_data = get_binned_spikes_from_sparse(
+                [binned_traces], [binned_indices], [binned_indptr], [binned_shape]
+            ) # yw: from (time_bins, neurons) to (trials, time_bins, neurons)
+
+            num_neurons = binned_spikes_data.shape[2]
+        except Exception as e:
+            print("Warning: could not extract neuron info:", e)
+            num_neurons = None
+
+        meta_data = {
+            "num_neurons": [num_neurons] if num_neurons else [],
+            "num_sessions": 1,
+            "eids": {eid} if eid else set(),
+            "eid_list": {eid: num_neurons} if (eid and num_neurons) else {},
+        }
+
+
+        if "train" not in dataset:
+            _dataset = dataset.train_test_split(test_size=0.2, seed=seed)
+            _dataset_train, _dataset_test = _dataset["train"], _dataset["test"]
+            dataset = _dataset_train.train_test_split(test_size=0.1, seed=seed)
+            return dataset["train"], dataset["test"], _dataset_test
+        return dataset["train"], dataset["val"], dataset["test"], meta_data
+    
+    # user_datasets = get_user_datasets(user_or_org_name)
+    # print("Total session-wise datasets found: ", len(user_datasets))
+    # # cache_dir = os.path.join(cache_dir, "ibl", user_or_org_name)
+    # test_session_eid_dir = []
+    # train_session_eid_dir = []
+    # if eid is not None:
+    #     eid_dir = os.path.join(user_or_org_name, eid+"_aligned")
+    #     if eid_dir not in user_datasets:
+    #         raise ValueError(f"Dataset with eid: {eid} not found in the user's datasets")
+    #     else:
+    #         train_session_eid_dir = [eid_dir]
+    #         user_datasets = [eid_dir]
+
+    # if len(test_session_eid) > 0:
+    #     test_session_eid_dir = [os.path.join(user_or_org_name, eid) for eid in test_session_eid]
+    #     print("Test session-wise datasets found: ", len(test_session_eid_dir))
+    #     train_session_eid_dir = [eid for eid in user_datasets if eid not in test_session_eid_dir]
+    #     print("Train session-wise datasets found: ", len(train_session_eid_dir))
+    #     if train_aligned:
+    #         train_session_eid_dir = [eid for eid in train_session_eid_dir if "aligned" in eid]
+    #     else:
+    #         train_session_eid_dir = [eid for eid in train_session_eid_dir if "aligned" not in eid]
+    #     train_session_eid_dir = train_session_eid_dir[:num_sessions - len(test_session_eid)]
+    #     print("Number of training sesssion datasets to be used: ", len(train_session_eid_dir))
+    # else:
+    #     if len(train_session_eid) > 0:
+    #         train_session_eid_dir = [os.path.join(user_or_org_name, eid+'_aligned') for eid in train_session_eid]
+    #     else:
+    #         train_session_eid_dir = user_datasets
+    #     if train_aligned:
+    #         train_session_eid_dir = [eid for eid in train_session_eid_dir if "aligned" in eid]
+    #     else:
+    #         train_session_eid_dir = [eid for eid in train_session_eid_dir if "aligned" not in eid]
+    # assert len(train_session_eid_dir) > 0, "No training datasets found"
+    # assert not (len(test_session_eid) > 0 and split_method == "random_split"), "When you have a test session, the split method should be 'session_based'"
+
+    # all_sessions_datasets = []
+    # if mode == "eval":
+    #     print("eval mode: only loading test datasets...")
+    #     for dataset_eid in tqdm(test_session_eid_dir):
+    #         session_dataset = load_dataset(dataset_eid)["test"]
+    #         all_sessions_datasets.append(session_dataset)
+    #     all_sessions_datasets = concatenate_datasets(all_sessions_datasets)
+    #     test_dataset = all_sessions_datasets.select_columns(DATA_COLUMNS)
+    #     return None, test_dataset
+    
+    # if split_method == 'random_split':
+    #     print("Loading datasets...")
+    #     for dataset_eid in tqdm(train_session_eid_dir[:num_sessions]):
+    #         session_dataset = load_dataset(dataset_eid)["train"]
+    #         all_sessions_datasets.append(session_dataset)
+    #     all_sessions_datasets = concatenate_datasets(all_sessions_datasets)
+    #     # split the dataset to train and test
+    #     dataset = all_sessions_datasets.train_test_split(test_size=split_size, seed=seed)
+    #     train_dataset = dataset["train"]
+    #     test_dataset = dataset["test"]
+
+    # elif split_method == 'predefined':
+    #     print("Loading train dataset sessions for predefined train/val/test split...")
+    #     session_train_datasets = []
+    #     session_val_datasets = []
+    #     session_test_datasets = []
+
+    #     num_neuron_set = set()
+    #     eids_set = set()
+    #     eid_list = {}
+    #     if use_re:
+    #         target_eids = get_train_eids()
+    #         test_re_eids = get_test_eids()
+    #         if len(train_session_eid_dir) > 1:
+    #             train_session_eid_dir = [eid for eid in train_session_eid_dir if eid.split('_')[0].split('/')[1] in target_eids]
+    #             # # remove the test_re_eids from the train_session_eid_dir
+    #             train_session_eid_dir = [eid for eid in train_session_eid_dir if eid.split('_')[0].split('/')[1] not in test_re_eids]
+        
+    #     eid_tracker = []
+    #     for dataset_eid in tqdm(train_session_eid_dir[:num_sessions]):
+    #         try:
+    #             eid_prefix = dataset_eid.split('_')[0] if train_aligned else dataset_eid
+    #             eid_prefix = eid_prefix.split('/')[1]
+    #             # session_dataset = load_dataset(dataset_eid)
+    #             session_dataset = load_from_disk(f"{cache_dir}/{eid_prefix}_aligned")
+
+    #             train_trials = len(session_dataset["train"]["spikes_sparse_data"])
+    #             session_train_datasets.append(session_dataset["train"].select(list(range(train_trials))))
+
+    #             val_trials = len(session_dataset["val"]["spikes_sparse_data"])
+    #             session_val_datasets.append(session_dataset["val"].select(list(range(val_trials))))
+                
+    #             test_trials = len(session_dataset["test"]["spikes_sparse_data"])
+    #             session_test_datasets.append(session_dataset["test"].select(list(range(test_trials))))
+                
+    #             binned_spikes_data = get_binned_spikes_from_sparse([session_dataset["train"]["spikes_sparse_data"][0]], 
+    #                                                                 [session_dataset["train"]["spikes_sparse_indices"][0]],
+    #                                                                 [session_dataset["train"]["spikes_sparse_indptr"][0]],
+    #                                                                 [session_dataset["train"]["spikes_sparse_shape"][0]])
+
+    #             num_neuron_set.add(binned_spikes_data.shape[2])
+        
+    #             eids_set.add(eid_prefix)
+    #             assert eid_prefix not in eid_list, f"Duplicate eid found: {eid_prefix}"
+    #             eid_list[eid_prefix] = binned_spikes_data.shape[2]
+    #             eid_tracker.append(eid_prefix)
+    #         except Exception as e:
+    #             print("Error loading dataset: ", dataset_eid)
+    #             print(e)
+    #             continue     
+
+    #     print("session eid used: ", eids_set)
+    #     print("Total number of session: ", len(eids_set))
+    #     train_dataset = concatenate_datasets(session_train_datasets)
+    #     val_dataset = concatenate_datasets(session_val_datasets)
+    #     test_dataset = concatenate_datasets(session_test_datasets)
+    #     print("Train dataset size: ", len(train_dataset))
+    #     print("Val dataset size: ", len(val_dataset))
+    #     print("Test dataset size: ", len(test_dataset))
+    #     num_neuron_set = list(num_neuron_set)
+    #     meta_data = {
+    #         "num_neurons": num_neuron_set,
+    #         "num_sessions": len(eids_set),
+    #         "eids": eids_set,
+    #         "eid_list": eid_list
+    #     }
+    # elif split_method == 'session_based':
+    #     print("Loading train dataset sessions...")
+    #     for dataset_eid in tqdm(train_session_eid_dir):
+    #         session_dataset = load_dataset(dataset_eid)["train"]
+    #         all_sessions_datasets.append(session_dataset)
+    #     train_dataset = concatenate_datasets(all_sessions_datasets)
+
+    #     print("Loading test dataset session...")
+    #     all_sessions_datasets = []
+    #     for dataset_eid in tqdm(test_session_eid_dir):
+    #         session_dataset = load_dataset(dataset_eid)["train"]
+    #         all_sessions_datasets.append(session_dataset)
+    #     test_dataset = concatenate_datasets(all_sessions_datasets)
+        
+    #     train_dataset = train_dataset
+    #     test_dataset = test_dataset
+    # else:
+    #     raise ValueError("Invalid split method. Please choose either 'random_split' or 'session_based'")
+    
+    # return train_dataset, val_dataset, test_dataset, meta_data
+
+
+
 
 def _time_extract(data):
     data['time'] = data['intervals'][0]

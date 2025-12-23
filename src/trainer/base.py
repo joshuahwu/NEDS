@@ -13,10 +13,11 @@ from utils.utils import (
 from sklearn.metrics import balanced_accuracy_score, r2_score
 
 OUTPUT_DIM = {
-    "choice": 2, 
-    "block": 3, 
-    "wheel": 1, 
-    "whisker": 1, 
+    # "choice": 2, 
+    # "block": 3, 
+    # "wheel": 1, 
+    # "whisker": 1, 
+    "distance": 1,
 }
 
 def set_seed(epoch, base_seed=42):
@@ -80,14 +81,17 @@ class MultiModalTrainer():
 
         self.start_epoch = kwargs.get("start_epoch", 0)
 
-        self.STATIC_VARS = ["choice", "block"]
-        self.DYNAMIC_VARS = ["wheel", "whisker"]
+        # self.STATIC_VARS = ["choice", "block"]
+        self.STATIC_VARS = []
+        # self.DYNAMIC_VARS = ["wheel", "whisker"]
+        self.DYNAMIC_VARS = ["distance"]
 
     def _prepare_multimodal_mask(self, mod_dict, training_mode, all_ones, all_zeros):
         
         if training_mode == "encoding":
             for mod in self.mod_to_indx.keys():
-                mod_dict[mod]["eval_mask"] = all_ones if mod == "spike" else all_zeros
+                # mod_dict[mod]["eval_mask"] = all_ones if mod == "spike" else all_zeros
+                mod_dict[mod]["eval_mask"] = all_ones if mod == "trace" else all_zeros
                 
         elif training_mode == "decoding":
             for mod in self.mod_to_indx.keys():
@@ -99,7 +103,8 @@ class MultiModalTrainer():
                 
         elif training_mode == "self-spike":
             for mod in self.mod_to_indx.keys():
-                mod_dict[mod]["eval_mask"] = None if mod == "spike" else all_zeros
+                # mod_dict[mod]["eval_mask"] = None if mod == "spike" else all_zeros
+                mod_dict[mod]["eval_mask"] = None if mod == "trace" else all_zeros
                     
         elif training_mode == "self-behavior":
             for mod in self.mod_to_indx.keys():
@@ -121,7 +126,8 @@ class MultiModalTrainer():
         batch = move_batch_to_device(batch, self.accelerator.device)
 
         all_ones = torch.ones_like(
-            batch["spikes_data"]).to(self.accelerator.device, torch.int64
+            # batch["spikes_data"]).to(self.accelerator.device, torch.int64
+            batch["traces_data"]).to(self.accelerator.device, torch.int64
         )
         all_zeros = all_ones * 0.
         
@@ -135,16 +141,24 @@ class MultiModalTrainer():
             mod_dict[mod]["inputs_modality"] = torch.tensor(mod_idx).to(self.accelerator.device)
             mod_dict[mod]["targets_modality"] = torch.tensor(mod_idx).to(self.accelerator.device)
             mod_dict[mod]["inputs_attn_mask"] = batch["time_attn_mask"]
-            mod_dict[mod]["inputs_timestamp"] = batch["spikes_timestamps"]
-            mod_dict[mod]["targets_timestamp"] = batch["spikes_timestamps"]
+            # mod_dict[mod]["inputs_timestamp"] = batch["spikes_timestamps"]
+            # mod_dict[mod]["targets_timestamp"] = batch["spikes_timestamps"]
+            mod_dict[mod]["inputs_timestamp"] = batch["traces_timestamps"]
+            mod_dict[mod]["targets_timestamp"] = batch["traces_timestamps"]
             # Each batch contains samples from different sessions
             mod_dict[mod]["eid"] = batch["eid"]
-            mod_dict[mod]["num_neuron"] = batch["spikes_data"].shape[-1]
+            # mod_dict[mod]["num_neuron"] = batch["spikes_data"].shape[-1]
+            mod_dict[mod]["num_neuron"] = batch["traces_data"].shape[-1]
             mod_dict[mod]["training_mode"] = training_mode
             
             if mod == "spike":
                 mod_dict[mod]["inputs"] = batch["spikes_data"].clone()
                 mod_dict[mod]["targets"] = batch["spikes_data"].clone()
+
+            elif mod == "trace":
+                mod_dict[mod]["inputs"] = batch["traces_data"].clone()
+                mod_dict[mod]["targets"] = batch["traces_data"].clone()
+
             elif mod in self.avail_beh:
                 mod_dict[mod]["inputs"] = batch[mod].clone()
                 mod_dict[mod]["targets"] = batch[mod].clone()
